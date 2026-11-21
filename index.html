@@ -2,753 +2,1049 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <!-- 
-      - Изменено: Добавлено 'viewport-fit=cover'
-      - Это позволяет странице занимать весь экран на телефонах с "челками" или скруглениями,
-      - а мы сможем управлять отступами с помощью safe-area-insets.
-    -->
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title>Помощник по рисованию (PRO)</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>План тренировок • Этап 1 (4–6 недель)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Шрифт Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
-        /* Добавляем базовые стили для html */
-        html {
-            height: -webkit-fill-available; /* Для старых Safari */
-            height: 100%;
-        }
-
         body {
-            font-family: 'Inter', sans-serif;
-            margin: 0;
-            padding: 0;
-            background-color: #111827;
-            color: #F9FAFB;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            
-            /* - Изменено: 100vh заменено на 100svh (Small Viewport Height)
-              - 100vh некорректно работает на мобильных, когда появляется/исчезает UI браузера (адресная строка).
-              - 100svh - это 100% *минимальной* видимой области, что решает проблему "уезжания" кнопок.
-            */
-            height: 100svh;
-            /* Для старых браузеров, которые не поддерживают svh */
-            height: -webkit-fill-available;
-            height: 100%; /* Фолбэк, если svh не работает, body займет 100% от html */
-            
-            overflow: hidden;
-            /* Запрещаем браузеру перехватывать жесты */
-            touch-action: none;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+            background-color: #F4F5F7;
+            color: #111827;
         }
-
-        .container {
-            width: 100%;
-            max-width: 800px;
-            /* - Изменено: 100vh заменено на 100%
-              - Теперь контейнер занимает 100% высоты родителя (body), который уже имеет правильную высоту 100svh.
-            */
-            height: 100%;
-            display: flex;
-            flex-direction: column;
-            background-color: #1F2937;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
-            overflow: hidden;
-            position: relative;
+        html {
+            scroll-behavior: smooth;
         }
-
-        #main-menu, #drawing-interface {
-            width: 100%;
-            height: 100%;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            padding: 20px;
-            box-sizing: border-box;
-            transition: opacity 0.4s ease-in-out, visibility 0.4s;
-        }
-
-        /* - Изменено: Добавляем отступы безопасности (safe-area-insets)
-          - Это нужно, чтобы контент на главном экране (например, заголовок)
-          - не попадал под "челку" (сверху) или полосу "домой" (снизу).
-        */
-        #main-menu {
-            padding-top: calc(20px + env(safe-area-inset-top));
-            padding-bottom: calc(20px + env(safe-area-inset-bottom));
-            padding-left: calc(20px + env(safe-area-inset-left));
-            padding-right: calc(20px + env(safe-area-inset-right));
-        }
-
-        /* Запрещаем выделение текста в интерфейсе */
-        #drawing-interface {
-            user-select: none;
-            -webkit-user-select: none;
-            /* Для интерфейса рисования отступы не нужны, т.к. видео должно быть фоном */
-            padding: 0;
-        }
-
-        .menu-hidden {
-            opacity: 0;
-            visibility: hidden;
-            position: absolute;
-            pointer-events: none;
-        }
-    
-        .menu-visible {
-            opacity: 1;
-            visibility: visible;
-            position: relative;
-        }
-
-        h1 {
-            color: #E5E7EB;
-            margin-bottom: 40px;
-            font-weight: 700;
-            font-size: 2.5rem;
-            text-align: center;
-        }
-
-        .btn {
-            background-image: linear-gradient(to right, #3B82F6, #6366F1);
-            color: white;
-            border: none;
-            padding: 15px 30px;
-            font-size: 16px;
-            border-radius: 8px;
-            cursor: pointer;
-            margin: 10px;
-            transition: all 0.3s ease;
-            font-weight: 500;
-            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
-        }
-
-        .btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(59, 130, 246, 0.4);
-        }
-        
-        .btn:active {
-            transform: translateY(0);
-            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
-        }
-        
-        .btn-secondary {
-            background-image: none;
-            background-color: #4B5563;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
-            padding: 12px 24px;
-        }
-        
-        .btn-secondary:hover {
-            background-color: #6B7280;
-            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
-        }
-
-        .btn-icon {
-            background-color: #4B5563;
-            color: white;
-            border: none;
-            width: 44px;
-            height: 44px;
-            border-radius: 50%;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
-        .btn-icon:hover {
-            background-color: #6B7280;
-            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
-            transform: scale(1.05);
-        }
-        .btn-icon.active {
-            background-color: #FBBF24;
-            color: #1F2937;
-        }
-        .btn-icon svg {
-            width: 20px;
-            height: 20px;
-        }
-
-        #shutter-btn {
-            position: absolute;
-            /* - Изменено: Добавлен 'env(safe-area-inset-bottom)'
-              - Это гарантирует, что кнопка будет *над* системной полосой "домой" на iPhone и др.
-            */
-            bottom: calc(30px + env(safe-area-inset-bottom));
-            left: 50%;
-            transform: translateX(-50%);
-            width: 70px;
-            height: 70px;
-            border-radius: 50%;
-            background-color: #fff;
-            color: #3B82F6;
-            z-index: 10;
-            border: 4px solid #3B82F6;
-            transition: all 0.3s ease;
-        }
-        #shutter-btn:hover {
-            background-color: #f0f0f0;
-            transform: translateX(-50%) scale(1.05);
-        }
-        #shutter-btn svg {
-            width: 35px;
-            height: 35px;
-        }
-
-        #drawing-interface {
-            position: relative;
-        }
-
-        #camera-view {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        #image-overlay {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            /* Изначальное смещение и будет основой для transform */
-            transform: translate(-50%, -50%) scale(0.9);
-            cursor: move;
-            width: 90%;
-            height: auto;
-            transition: opacity 0.1s ease-out;
-            /* Улучшаем производительность рендера */
-            will-change: transform;
-        }
-
-        .overlay-hidden {
+        /* Скрытие скроллбара для горизонтальной ленты фильтров */
+        .no-scrollbar::-webkit-scrollbar {
             display: none;
         }
-
-        #controls {
-            position: absolute;
-            /* - Изменено: Добавлен 'env(safe-area-inset-bottom)'
-              - Аналогично кнопке затвора, панель управления будет над системной полосой.
-            */
-            bottom: calc(20px + env(safe-area-inset-bottom));
-            left: 50%;
-            transform: translateX(-50%);
-            background-color: rgba(23, 31, 42, 0.8);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            padding: 12px 20px;
-            border-radius: 12px;
-            display: flex;
-            gap: 15px;
-            align-items: center;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            /* Добавляем немного гибкости для маленьких экранов */
-            flex-wrap: wrap;
-            justify-content: center;
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
         }
-
-        .control-group {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-
-        .control-group label {
-            font-size: 12px;
-            margin-bottom: 8px;
-            color: #D1D5DB;
-            font-weight: 500;
-        }
-
-        input[type="range"] {
-            width: 100px;
-            -webkit-appearance: none;
-            appearance: none;
-            background: transparent;
-            cursor: pointer;
-        }
-        @media (min-width: 600px) {
-            input[type="range"] {
-                width: 120px;
-            }
-        }
-        input[type="range"]::-webkit-slider-runnable-track {
-            background: #4B5563;
-            height: 6px;
-            border-radius: 3px;
-        }
-        input[type="range"]::-webkit-slider-thumb {
-            -webkit-appearance: none;
-            appearance: none;
-            margin-top: -5px;
-            background-color: #3B82F6;
-            height: 16px;
-            width: 16px;
-            border-radius: 50%;
-            border: 2px solid #fff;
-            transition: background-color 0.2s;
-        }
-        input[type="range"]:hover::-webkit-slider-thumb {
-            background-color: #60A5FA;
-        }
-        input[type="range"]::-moz-range-track {
-            background: #4B5563;
-            height: 6px;
-            border-radius: 3px;
-        }
-        input[type="range"]::-moz-range-thumb {
-            background-color: #3B82F6;
-            height: 16px;
-            width: 16px;
-            border-radius: 50%;
-            border: 2px solid #fff;
-            transition: background-color 0.2s;
-        }
-        input[type="range"]:hover::-moz-range-thumb {
-            background-color: #60A5FA;
-        }
-
-        .hidden {
-            display: none;
-        }
-
-        #modal-backdrop {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-color: rgba(0, 0, 0, 0.6);
-            backdrop-filter: blur(5px);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            z-index: 100;
-            opacity: 0;
-            transition: opacity 0.3s ease;
-            pointer-events: none;
-        }
-        #modal-backdrop:not(.hidden) {
-            opacity: 1;
-            pointer-events: all;
-        }
-        #modal-content {
-            background-color: #1F2937;
-            padding: 25px;
-            border-radius: 12px;
-            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.4);
-            width: 90%;
-            max-width: 400px;
-            text-align: center;
-            color: #F9FAFB;
-            transform: scale(0.95);
-            transition: transform 0.3s ease;
-        }
-        #modal-backdrop:not(.hidden) #modal-content {
-            transform: scale(1);
-        }
-        #modal-title {
-            color: #fff;
-            margin-top: 0;
-            margin-bottom: 10px;
-        }
-        #modal-message {
-            margin-bottom: 25px;
-            color: #E5E7EB;
+        /* Моноширинные цифры для таймера и счетчиков */
+        .tabular-nums {
+            font-variant-numeric: tabular-nums;
         }
     </style>
 </head>
-<body>
-    <!-- 
-      - Добавляем 'ontouchstart' в body, чтобы :active стили работали 
-      - на iOS (классический трюк)
-    -->
-    <div class="container" ontouchstart="">
+<body class="min-h-screen pb-28 antialiased selection:bg-zinc-900 selection:text-white">
 
-        <div id="main-menu">
-            <h1>Помощник по рисованию</h1>
-            <button class="btn" onclick="startWithCamera()">Начать с камерой</button>
-            <button class="btn" onclick="startWithGallery()">Выбрать из галереи</button>
-            <input type="file" id="gallery-input" class="hidden" accept="image/*">
-        </div>
+    <!-- Верхняя панель навигации -->
+    <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-zinc-200/80">
+        <div class="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+            <div class="min-w-0">
+                <div class="flex items-center gap-2">
+                    <h1 class="text-base sm:text-lg font-bold tracking-tight text-zinc-900 truncate">Этап 1 • 4–6 недель</h1>
+                    <span class="px-2 py-0.5 rounded-full bg-zinc-100 text-zinc-600 text-[11px] font-semibold shrink-0">Через день</span>
+                </div>
+                <p class="text-xs text-zinc-500 mt-0.5">Базовая программа • 45–55 мин</p>
+            </div>
 
-        <div id="drawing-interface">
-            <video id="camera-view" autoplay playsinline></video>
-            <img id="image-overlay" src="" class="overlay-hidden">
-            
-            <button id="shutter-btn" class="btn-icon hidden" onclick="takePhoto()">
-                <!-- Иконка затвора -->
-                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M6.827 6.175A2.31 2.31 0 0 1 5.186 7.23c-.38.054-.757.112-1.134.175C2.999 7.58 2.25 8.507 2.25 9.574v5.852c0 1.067.75 1.994 1.802 2.169a.75.75 0 0 0 .701-.04 2.31 2.31 0 0 1 2.548 0 .75.75 0 0 0 .701.04 2.31 2.31 0 0 1 2.548 0 .75.75 0 0 0 .701.04 2.31 2.31 0 0 1 2.548 0 .75.75 0 0 0 .701.04 2.31 2.31 0 0 1 2.548 0 .75.75 0 0 0 .701.04c.851-.203 1.548-.822 1.802-1.669.063-.377.121-.754.175-1.134a2.31 2.31 0 0 1 1.02-1.606c.38-.258.6-1.026.6-1.606V9.574c0-1.067-.75-1.994-1.802-2.169a.75.75 0 0 0-.701.04 2.31 2.31 0 0 1-2.548 0 .75.75 0 0 0-.701-.04 2.31 2.31 0 0 1-2.548 0 .75.75 0 0 0-.701-.04 2.31 2.31 0 0 1-2.548 0 .75.75 0 0 0-.701-.04 2.31 2.31 0 0 1-1.606-1.02c-.258-.38-.654-.62-1.026-.62H9.344a2.31 2.31 0 0 1-1.02 1.606c-.38.258-.6.654-.6 1.026V6.175Z" />
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 12a2.25 2.25 0 1 0 0-4.5 2.25 2.25 0 0 0 0 4.5Z" />
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
-                </svg>
-            </button>
-
-            <div id="controls" class="hidden">
-                <button id="flashlight-btn" class="btn-icon hidden" onclick="toggleFlashlight()">
-                    <!-- Иконка выкл -->
-                    <svg id="flash-icon-off" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M3.98 8.223A10.477 10.477 0 0 0 1.934 12C3.226 16.338 7.244 19.5 12 19.5c.993 0 1.953-.138 2.863-.395M6.228 6.228A10.451 10.451 0 0 1 12 4.5c4.756 0 8.773 3.162 10.065 7.498a10.522 10.522 0 0 1-4.293 5.774M6.228 6.228 3 3m3.228 3.228 3.65 3.65m7.894 7.894L21 21m-3.228-3.228-3.65-3.65m0 0a3 3 0 1 0-4.243-4.243m4.242 4.242L9.88 9.88" />
-                    </svg>
-                    <!-- Иконка вкл -->
-                    <svg id="flash-icon-on" class="hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="m3.75 13.5 10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75Z" />
+            <div class="flex items-center gap-2 shrink-0">
+                <div class="px-3 py-1.5 rounded-full bg-zinc-100 text-xs font-semibold text-zinc-800 tabular-nums" id="progressPill">
+                    0 / 15
+                </div>
+                <button onclick="resetProgress()" aria-label="Сбросить прогресс" title="Сбросить прогресс дня" class="w-9 h-9 rounded-full bg-zinc-100 hover:bg-zinc-200 text-zinc-600 flex items-center justify-center transition active:scale-95">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
                     </svg>
                 </button>
-                <div class="control-group">
-                    <label for="opacity-slider">Прозрачность</label>
-                    <input type="range" id="opacity-slider" min="0" max="1" step="0.05" value="0.5">
-                </div>
-                <div class="control-group">
-                    <label for="size-slider">Размер</label>
-                    <input type="range" id="size-slider" min="10" max="300" value="90">
-                </div>
-                <div class="control-group">
-                    <label for="paper-slider">Эффект "Эскиз"</label>
-                    <input type="range" id="paper-slider" min="0" max="100" value="0">
-                </div>
-                <button class="btn btn-secondary" onclick="goBackToMenu()">Назад</button>
             </div>
         </div>
 
-    </div>
+        <!-- Тонкая линия прогресса -->
+        <div class="w-full h-1 bg-zinc-100">
+            <div id="progressBar" class="h-full bg-zinc-900 transition-all duration-300" style="width: 0%"></div>
+        </div>
 
-    <div id="modal-backdrop" class="hidden">
-        <div id="modal-content">
-            <h2 id="modal-title"></h2>
-            <p id="modal-message"></p>
-            <button id="modal-close" class="btn">OK</button>
+        <!-- Фильтры разделов -->
+        <div class="max-w-3xl mx-auto px-4 py-2.5 flex gap-1.5 overflow-x-auto no-scrollbar">
+            <button onclick="filterBlock('all')" data-filter="all" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-zinc-900 text-white whitespace-nowrap transition">
+                Все
+            </button>
+            <button onclick="filterBlock('warmup')" data-filter="warmup" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-zinc-100 text-zinc-600 hover:bg-zinc-200 whitespace-nowrap transition">
+                Разминка
+            </button>
+            <button onclick="filterBlock('push')" data-filter="push" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-zinc-100 text-zinc-600 hover:bg-zinc-200 whitespace-nowrap transition">
+                1. Отжимания
+            </button>
+            <button onclick="filterBlock('pull')" data-filter="pull" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-zinc-100 text-zinc-600 hover:bg-zinc-200 whitespace-nowrap transition">
+                2. Турник
+            </button>
+            <button onclick="filterBlock('band')" data-filter="band" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-zinc-100 text-zinc-600 hover:bg-zinc-200 whitespace-nowrap transition">
+                3. Резинка
+            </button>
+            <button onclick="filterBlock('legs')" data-filter="legs" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-zinc-100 text-zinc-600 hover:bg-zinc-200 whitespace-nowrap transition">
+                4. Ноги
+            </button>
+            <button onclick="filterBlock('core')" data-filter="core" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-zinc-100 text-zinc-600 hover:bg-zinc-200 whitespace-nowrap transition">
+                5. Пресс и хват
+            </button>
+        </div>
+    </header>
+
+    <!-- Основное содержимое -->
+    <main class="max-w-3xl mx-auto px-4 pt-5 space-y-5">
+
+        <!-- Переключатель недель этапа и краткая сводка -->
+        <section class="bg-white rounded-2xl border border-zinc-200/80 p-4 shadow-sm space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                    <h2 class="text-sm font-bold text-zinc-900">Прогрессия на 4–6 недель</h2>
+                    <p class="text-xs text-zinc-500 mt-0.5">Выбери текущую неделю — цифры подходов обновятся автоматически.</p>
+                </div>
+                <!-- Сегментированный переключатель -->
+                <div class="inline-flex bg-zinc-100 p-1 rounded-xl self-start sm:self-auto w-full sm:w-auto">
+                    <button onclick="setWeekPhase(1)" data-week="1" class="week-btn flex-1 sm:flex-none px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-zinc-900 shadow-sm transition">
+                        Нед. 1–2
+                    </button>
+                    <button onclick="setWeekPhase(2)" data-week="2" class="week-btn flex-1 sm:flex-none px-3 py-1.5 rounded-lg text-xs font-medium text-zinc-500 hover:text-zinc-900 transition">
+                        Нед. 3–4
+                    </button>
+                    <button onclick="setWeekPhase(3)" data-week="3" class="week-btn flex-1 sm:flex-none px-3 py-1.5 rounded-lg text-xs font-medium text-zinc-500 hover:text-zinc-900 transition">
+                        Нед. 5–6
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2 pt-1 border-t border-zinc-100 text-center">
+                <div class="py-1.5">
+                    <div class="text-[11px] text-zinc-500">График</div>
+                    <div class="text-xs sm:text-sm font-semibold text-zinc-900 mt-0.5">1 через 1</div>
+                </div>
+                <div class="py-1.5 border-x border-zinc-100">
+                    <div class="text-[11px] text-zinc-500">День отдыха</div>
+                    <div class="text-xs sm:text-sm font-semibold text-zinc-900 mt-0.5">Полный покой</div>
+                </div>
+                <div class="py-1.5">
+                    <div class="text-[11px] text-zinc-500">Запас</div>
+                    <div class="text-xs sm:text-sm font-semibold text-zinc-900 mt-0.5">1–2 повт.</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Список карточек упражнений -->
+        <div id="exercisesContainer" class="space-y-4"></div>
+
+    </main>
+
+    <!-- Компактный плавающий таймер отдыха -->
+    <div class="fixed bottom-4 left-3 right-3 z-50 pointer-events-none">
+        <div class="max-w-lg mx-auto bg-zinc-900 text-white rounded-2xl p-2.5 shadow-xl shadow-zinc-900/20 pointer-events-auto relative overflow-hidden">
+            <!-- Фоновая полоса отсчета таймера -->
+            <div id="timerProgressBg" class="absolute inset-y-0 left-0 bg-white/10 transition-all duration-1000 ease-linear" style="width: 0%"></div>
+
+            <div class="relative flex items-center justify-between gap-2 px-1">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-14 h-9 rounded-xl bg-white/10 flex items-center justify-center font-semibold text-sm tabular-nums" id="timerDisplay">
+                        01:30
+                    </div>
+                    <div class="leading-tight">
+                        <div class="text-xs font-semibold" id="timerStatus">Отдых</div>
+                        <div class="text-[11px] text-zinc-400">Таймер</div>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-1.5">
+                    <button onclick="startTimer(45)" class="px-2.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-medium transition active:scale-95">45с</button>
+                    <button onclick="startTimer(60)" class="px-2.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-medium transition active:scale-95">60с</button>
+                    <button onclick="startTimer(90)" class="px-2.5 py-2 rounded-xl bg-white text-zinc-900 hover:bg-zinc-200 text-xs font-semibold transition active:scale-95">90с</button>
+                    <button onclick="startTimer(120)" class="px-2.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-medium transition active:scale-95">2м</button>
+                    <button onclick="stopTimer()" id="stopTimerBtn" class="hidden px-2.5 py-2 rounded-xl bg-rose-500 hover:bg-rose-600 text-white text-xs font-semibold transition active:scale-95">Стоп</button>
+                </div>
+            </div>
         </div>
     </div>
 
+    <!-- Всплывающее уведомление -->
+    <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 opacity-0 pointer-events-none transition-all duration-300 bg-zinc-900 text-white font-medium text-xs sm:text-sm px-4 py-2.5 rounded-full shadow-lg whitespace-nowrap">
+        Отдых завершен — следующий подход
+    </div>
+
     <script>
-        const mainMenu = document.getElementById('main-menu');
-        const drawingInterface = document.getElementById('drawing-interface');
-        const video = document.getElementById('camera-view');
-        const imageOverlay = document.getElementById('image-overlay');
-        const galleryInput = document.getElementById('gallery-input');
-        const opacitySlider = document.getElementById('opacity-slider');
-        const sizeSlider = document.getElementById('size-slider');
-        const paperSlider = document.getElementById('paper-slider');
+        // Текущая фаза недель (1: Нед. 1-2, 2: Нед. 3-4, 3: Нед. 5-6)
+        let currentWeekPhase = 1;
+        let currentFilter = 'all';
 
-        const modalBackdrop = document.getElementById('modal-backdrop');
-        const modalTitle = document.getElementById('modal-title');
-        const modalMessage = document.getElementById('modal-message');
-        const modalClose = document.getElementById('modal-close');
+        // Общая палитра для чистых SVG-схем:
+        // Фон: #F3F4F6 | Силуэт: #1F2937 | Второстепенные линии: #9CA3AF
+        // Инвентарь / резинка: #2563EB | Акцент мышц: #E85D4A (мягкий коралловый)
 
-        const flashlightBtn = document.getElementById('flashlight-btn');
-        const flashIconOn = document.getElementById('flash-icon-on');
-        const flashIconOff = document.getElementById('flash-icon-off');
-        const shutterBtn = document.getElementById('shutter-btn');
-        const controls = document.getElementById('controls');
+        const exercisesData = [
+            {
+                id: 0,
+                block: 'warmup',
+                blockLabel: 'Разминка',
+                title: 'Суставная разминка и разогрев',
+                setsCount: 1,
+                scheme: { 1: '5 минут', 2: '5 минут', 3: '5 минут' },
+                rest: 0,
+                muscles: 'Суставы, связки, предплечья',
+                steps: [
+                    'Вращения кистями, локтями, плечами, тазом, коленями и голеностопом — по 15 сек на сустав.',
+                    '10 спокойных приседаний без веса.',
+                    '15 легких сжатий круглого эспандера стороной 35 кг.'
+                ],
+                cue: 'Без резких рывков и максимального усилия на холодную.',
+                svg: `
+                <svg viewBox="0 0 320 180" class="w-full h-auto block" fill="none">
+                    <rect width="320" height="180" rx="14" fill="#F3F4F6"/>
+                    <line x1="40" y1="156" x2="280" y2="156" stroke="#D1D5DB" stroke-width="2" stroke-linecap="round"/>
+                    <!-- Человек в стойке разминки -->
+                    <circle cx="160" cy="36" r="11" fill="#1F2937"/>
+                    <path d="M160 50 L160 98" stroke="#1F2937" stroke-width="7" stroke-linecap="round"/>
+                    <!-- Ноги -->
+                    <path d="M156 98 L142 154 M164 98 L178 154" stroke="#1F2937" stroke-width="6" stroke-linecap="round"/>
+                    <!-- Руки в стороны -->
+                    <path d="M108 62 L212 62" stroke="#1F2937" stroke-width="5.5" stroke-linecap="round"/>
+                    <!-- Дуги вращения в суставах -->
+                    <circle cx="106" cy="62" r="14" stroke="#2563EB" stroke-width="1.8" stroke-dasharray="4 3"/>
+                    <circle cx="214" cy="62" r="14" stroke="#2563EB" stroke-width="1.8" stroke-dasharray="4 3"/>
+                    <circle cx="136" cy="62" r="8" stroke="#E85D4A" stroke-width="1.6" stroke-dasharray="3 2"/>
+                    <circle cx="184" cy="62" r="8" stroke="#E85D4A" stroke-width="1.6" stroke-dasharray="3 2"/>
+                    <circle cx="149" cy="126" r="7" stroke="#2563EB" stroke-width="1.5" stroke-dasharray="3 2"/>
+                    <circle cx="171" cy="126" r="7" stroke="#2563EB" stroke-width="1.5" stroke-dasharray="3 2"/>
+                    <text x="160" y="172" text-anchor="middle" fill="#6B7280" font-size="10.5" font-weight="500">Плавные вращения + 15 сжатий 35 кг</text>
+                </svg>`
+            },
+            {
+                id: 1,
+                block: 'push',
+                blockLabel: 'Блок 1 • Отжимания',
+                title: '1. Обычные отжимания на кулаках',
+                setsCount: 4,
+                scheme: { 1: '4 × 15', 2: '4 × 18', 3: '4 × 20' },
+                rest: 90,
+                muscles: 'Грудные, трицепсы, передние дельты',
+                steps: [
+                    'Поставь кулаки чуть шире плеч на коврик. Упор строго на 2 костяшки (указательного и среднего пальцев), запястье прямое.',
+                    'Тело в одной прямой линии: пресс и ягодицы напряжены, поясница не прогибается.',
+                    'Плавно опустись за 2 сек до легкого касания грудью пола, локти под углом ~45° назад. Мощно выжми себя вверх.'
+                ],
+                cue: 'Не заваливай кулак на мизинец и не разводи локти под 90° в стороны.',
+                svg: `
+                <svg viewBox="0 0 320 180" class="w-full h-auto block" fill="none">
+                    <rect width="320" height="180" rx="14" fill="#F3F4F6"/>
+                    <!-- Коврик -->
+                    <rect x="28" y="142" width="212" height="5" rx="2.5" fill="#CBD5E1"/>
+                    <!-- Тело в нижней точке -->
+                    <circle cx="206" cy="108" r="10.5" fill="#1F2937"/>
+                    <path d="M56 138 L192 114" stroke="#1F2937" stroke-width="8" stroke-linecap="round"/>
+                    <!-- Стопа -->
+                    <path d="M56 138 L56 125" stroke="#1F2937" stroke-width="4.5" stroke-linecap="round"/>
+                    <!-- Выделение груди -->
+                    <ellipse cx="174" cy="120" rx="14" ry="6" transform="rotate(-10 174 120)" fill="#E85D4A" opacity="0.75"/>
+                    <!-- Рука согнута, кулак на коврике -->
+                    <path d="M180 116 L163 124 L178 138" stroke="#374151" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                    <rect x="172" y="135" width="12" height="7" rx="2" fill="#2563EB"/>
+                    <!-- Стрелка вертикального движения -->
+                    <path d="M228 96 L228 128 M224 101 L228 96 L232 101 M224 123 L228 128 L232 123" stroke="#2563EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <!-- Мини-схема кулака (упор на 2 костяшки) -->
+                    <rect x="246" y="24" width="58" height="62" rx="10" fill="#FFFFFF" stroke="#E5E7EB"/>
+                    <rect x="262" y="34" width="26" height="26" rx="5" fill="#1F2937"/>
+                    <circle cx="268" cy="60" r="3.5" fill="#E85D4A"/>
+                    <circle cx="277" cy="60" r="3.5" fill="#E85D4A"/>
+                    <line x1="254" y1="64" x2="296" y2="64" stroke="#9CA3AF" stroke-width="1.5"/>
+                    <text x="275" y="78" text-anchor="middle" fill="#4B5563" font-size="8.5" font-weight="600">2 костяшки</text>
+                    <text x="135" y="166" text-anchor="middle" fill="#6B7280" font-size="10.5" font-weight="500">Локти под 45° • Прямой корпус</text>
+                </svg>`
+            },
+            {
+                id: 2,
+                block: 'push',
+                blockLabel: 'Блок 1 • Отжимания',
+                title: '2. Узкие («алмазные») отжимания',
+                setsCount: 2,
+                scheme: { 1: '2 × макс', 2: '2 × макс', 3: '2 × макс' },
+                rest: 90,
+                muscles: 'Трицепсы, внутренняя часть груди',
+                steps: [
+                    'Выполняй строго на ладонях. Поставь руки под середину груди так, чтобы большие и указательные пальцы образовали треугольник.',
+                    'Слегка разверни кисти наружу, чтобы снять лишнее напряжение с запястий.',
+                    'Опускайся, прижимая локти строго вдоль ребер, до касания грудью кистей.'
+                ],
+                cue: 'Не делай узкий хват на кулаках и не разводи локти в стороны.',
+                svg: `
+                <svg viewBox="0 0 320 180" class="w-full h-auto block" fill="none">
+                    <rect width="320" height="180" rx="14" fill="#F3F4F6"/>
+                    <!-- Вид сверху: плечи, локти вдоль тела -->
+                    <path d="M112 138 C114 96 126 76 160 76 C194 76 206 96 208 138" stroke="#CBD5E1" stroke-width="2.5" stroke-dasharray="5 4" stroke-linecap="round"/>
+                    <!-- Выделение трицепсов -->
+                    <ellipse cx="115" cy="108" rx="7" ry="18" transform="rotate(10 115 108)" fill="#E85D4A" opacity="0.75"/>
+                    <ellipse cx="205" cy="108" rx="7" ry="18" transform="rotate(-10 205 108)" fill="#E85D4A" opacity="0.75"/>
+                    <!-- Схема постановки ладоней (Алмаз) -->
+                    <polygon points="160,64 140,94 180,94" fill="#EFF6FF" stroke="#2563EB" stroke-width="2.5" stroke-linejoin="round"/>
+                    <!-- Контуры ладоней -->
+                    <rect x="128" y="80" width="16" height="28" rx="8" transform="rotate(-28 136 94)" fill="#FFFFFF" stroke="#1F2937" stroke-width="2.2"/>
+                    <rect x="176" y="80" width="16" height="28" rx="8" transform="rotate(28 184 94)" fill="#FFFFFF" stroke="#1F2937" stroke-width="2.2"/>
+                    <!-- Стрелки локтей к корпусу -->
+                    <path d="M88 110 L104 110 M99 106 L104 110 L99 114" stroke="#2563EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M232 110 L216 110 M221 106 L216 110 L221 114" stroke="#2563EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <text x="160" y="34" text-anchor="middle" fill="#4B5563" font-size="10.5" font-weight="600">Вид сверху • Только на ладонях</text>
+                    <text x="160" y="164" text-anchor="middle" fill="#6B7280" font-size="10.5" font-weight="500">Локти вдоль ребер • Акцент на трицепс</text>
+                </svg>`
+            },
+            {
+                id: 3,
+                block: 'pull',
+                blockLabel: 'Блок 2 • Турник',
+                title: '3. Широкие подтягивания (прямой хват)',
+                setsCount: 3,
+                scheme: { 1: '3 × 7–8', 2: '3 × 8–9', 3: '3 × 9–10' },
+                rest: 120,
+                muscles: 'Верх широчайших, большие круглые, задние дельты',
+                steps: [
+                    'Хват сверху (ладони от себя) на ~1,8 ладони шире плеч с каждой стороны.',
+                    'Перед началом тяги опусти плечи вниз и слегка сведи лопатки.',
+                    'Тяни верх груди к перекладине за счет движения локтей вниз к ребрам, без рывков ногами.'
+                ],
+                cue: 'Не заводи перекладину за голову и оставляй 1–2 повторения в запасе.',
+                svg: `
+                <svg viewBox="0 0 320 180" class="w-full h-auto block" fill="none">
+                    <rect width="320" height="180" rx="14" fill="#F3F4F6"/>
+                    <!-- Перекладина -->
+                    <line x1="40" y1="26" x2="280" y2="26" stroke="#374151" stroke-width="5" stroke-linecap="round"/>
+                    <!-- Голова -->
+                    <circle cx="160" cy="48" r="11" fill="#1F2937"/>
+                    <!-- Торс (вид со спины) -->
+                    <path d="M128 64 L192 64 L176 116 L144 116 Z" fill="#1F2937"/>
+                    <!-- Выделение широчайших (V-силуэт) -->
+                    <path d="M128 66 L144 108 L138 106 L124 72 Z" fill="#E85D4A"/>
+                    <path d="M192 66 L176 108 L182 106 L196 72 Z" fill="#E85D4A"/>
+                    <!-- Широкий хват руками -->
+                    <path d="M128 66 L90 54 L90 26" stroke="#1F2937" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M192 66 L230 54 L230 26" stroke="#1F2937" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <!-- Кисти -->
+                    <circle cx="90" cy="26" r="4.5" fill="#2563EB"/>
+                    <circle cx="230" cy="26" r="4.5" fill="#2563EB"/>
+                    <!-- Ноги -->
+                    <path d="M152 116 L152 152 M168 116 L168 152" stroke="#1F2937" stroke-width="6" stroke-linecap="round"/>
+                    <!-- Стрелки локтей вниз -->
+                    <path d="M74 48 L74 72 M70 67 L74 72 L78 67" stroke="#2563EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M246 48 L246 72 M242 67 L246 72 L250 67" stroke="#2563EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <text x="160" y="170" text-anchor="middle" fill="#6B7280" font-size="10.5" font-weight="500">1,8 ладони шире плеч • Тяга локтями вниз</text>
+                </svg>`
+            },
+            {
+                id: 4,
+                block: 'pull',
+                blockLabel: 'Блок 2 • Турник',
+                title: '4. Нейтральные подтягивания (ладони друг к другу)',
+                setsCount: 3,
+                scheme: { 1: '3 × 9–10', 2: '3 × 10–11', 3: '3 × 11–12' },
+                rest: 120,
+                muscles: 'Вся спина, брахиалис, плечелучевая предплечья',
+                steps: [
+                    'Возьмись за параллельные рукояти на уровне плеч (ладони смотрят друг на друга).',
+                    'Из полного растяжения внизу плавно тяни грудь максимально высоко к перекладине.',
+                    'Опускайся подконтрольно за 2 секунды без расслабления плеч в нижней точке.'
+                ],
+                cue: 'Самая анатомически чистая траектория — работай в полную амплитуду.',
+                svg: `
+                <svg viewBox="0 0 320 180" class="w-full h-auto block" fill="none">
+                    <rect width="320" height="180" rx="14" fill="#F3F4F6"/>
+                    <!-- Перекладина и параллельные ручки -->
+                    <line x1="56" y1="24" x2="264" y2="24" stroke="#374151" stroke-width="5" stroke-linecap="round"/>
+                    <line x1="130" y1="24" x2="130" y2="40" stroke="#2563EB" stroke-width="5" stroke-linecap="round"/>
+                    <line x1="190" y1="24" x2="190" y2="40" stroke="#2563EB" stroke-width="5" stroke-linecap="round"/>
+                    <!-- Голова и торс -->
+                    <circle cx="160" cy="48" r="11" fill="#1F2937"/>
+                    <path d="M134 64 L186 64 L174 116 L146 116 Z" fill="#1F2937"/>
+                    <!-- Руки на уровне плеч -->
+                    <path d="M134 66 L122 54 L130 36" stroke="#1F2937" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M186 66 L198 54 L190 36" stroke="#1F2937" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <!-- Выделение предплечий и широчайших -->
+                    <circle cx="126" cy="48" r="5" fill="#E85D4A"/>
+                    <circle cx="194" cy="48" r="5" fill="#E85D4A"/>
+                    <ellipse cx="140" cy="86" rx="5" ry="14" fill="#E85D4A" opacity="0.8"/>
+                    <ellipse cx="180" cy="86" rx="5" ry="14" fill="#E85D4A" opacity="0.8"/>
+                    <!-- Ноги -->
+                    <path d="M153 116 L153 152 M167 116 L167 152" stroke="#1F2937" stroke-width="6" stroke-linecap="round"/>
+                    <text x="160" y="170" text-anchor="middle" fill="#6B7280" font-size="10.5" font-weight="500">Хват на ширине плеч • Полная амплитуда</text>
+                </svg>`
+            },
+            {
+                id: 5,
+                block: 'pull',
+                blockLabel: 'Блок 2 • Турник',
+                title: '5. Обратные шраги в висе',
+                setsCount: 2,
+                scheme: { 1: '2 × 12–15', 2: '2 × 15', 3: '2 × 15–18' },
+                rest: 60,
+                muscles: 'Нижняя и средняя трапеция, ромбовидные',
+                steps: [
+                    'Повисни на прямых руках обычным хватом на ширине плеч.',
+                    'Не сгибая локти, опусти плечи вниз от ушей и сведи лопатки — корпус поднимется на 5–7 см.',
+                    'Задержись на 1 секунду в верхней точке и плавно вернись в исходный вис.'
+                ],
+                cue: 'Локти полностью прямые — работают только лопатки.',
+                svg: `
+                <svg viewBox="0 0 320 180" class="w-full h-auto block" fill="none">
+                    <rect width="320" height="180" rx="14" fill="#F3F4F6"/>
+                    <line x1="65" y1="22" x2="255" y2="22" stroke="#374151" stroke-width="5" stroke-linecap="round"/>
+                    <!-- Прямые руки -->
+                    <line x1="132" y1="22" x2="132" y2="76" stroke="#1F2937" stroke-width="6" stroke-linecap="round"/>
+                    <line x1="188" y1="22" x2="188" y2="76" stroke="#1F2937" stroke-width="6" stroke-linecap="round"/>
+                    <!-- Голова и торс -->
+                    <circle cx="160" cy="58" r="11" fill="#1F2937"/>
+                    <rect x="134" y="76" width="52" height="54" rx="8" fill="#1F2937"/>
+                    <!-- Выделение низа и середины трапеции -->
+                    <polygon points="144,78 176,78 160,108" fill="#E85D4A"/>
+                    <!-- Стрелки опускания плеч -->
+                    <path d="M114 68 L114 88 M110 83 L114 88 L118 83" stroke="#2563EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M206 68 L206 88 M202 83 L206 88 L210 83" stroke="#2563EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <!-- Подъем корпуса -->
+                    <path d="M160 148 L160 135 M156 139 L160 135 L164 139" stroke="#2563EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <text x="160" y="168" text-anchor="middle" fill="#6B7280" font-size="10.5" font-weight="500">Руки прямые • Короткий подъем лопатками</text>
+                </svg>`
+            },
+            {
+                id: 6,
+                block: 'band',
+                blockLabel: 'Блок 3 • Резинка',
+                title: '6. Пуловер с резинкой стоя (к коленям)',
+                setsCount: 3,
+                scheme: { 1: '3 × 15', 2: '3 × 18', 3: '3 × 20' },
+                rest: 60,
+                muscles: 'Широчайшие мышцы спины, длинная головка трицепса',
+                steps: [
+                    'Закрепи резинку наверху за турник, отойди назад, наклони прямой корпус вперед на 15–20°.',
+                    'Чуть согни локти и жестко зафиксируй этот угол до конца подхода.',
+                    'Тяни резинку сверху вниз прямыми руками к бедрам/коленям за счет спины. Пауза 1 сек внизу.'
+                ],
+                cue: 'Не сгибай локти в процессе тяги — руки работают как единый рычаг.',
+                svg: `
+                <svg viewBox="0 0 320 180" class="w-full h-auto block" fill="none">
+                    <rect width="320" height="180" rx="14" fill="#F3F4F6"/>
+                    <line x1="35" y1="154" x2="285" y2="154" stroke="#D1D5DB" stroke-width="2" stroke-linecap="round"/>
+                    <!-- Верхняя точка крепления (турник) -->
+                    <circle cx="52" cy="24" r="5" fill="#374151"/>
+                    <!-- Резинка натянута -->
+                    <line x1="52" y1="24" x2="188" y2="108" stroke="#2563EB" stroke-width="3" stroke-linecap="round"/>
+                    <!-- Человек в легком наклоне вперед -->
+                    <circle cx="204" cy="46" r="10.5" fill="#1F2937"/>
+                    <path d="M206 58 L220 100" stroke="#1F2937" stroke-width="8" stroke-linecap="round"/>
+                    <!-- Ноги -->
+                    <path d="M220 100 L214 152 M220 100 L230 152" stroke="#1F2937" stroke-width="6.5" stroke-linecap="round"/>
+                    <!-- Широчайшая выделена -->
+                    <ellipse cx="209" cy="78" rx="6" ry="14" transform="rotate(-16 209 78)" fill="#E85D4A"/>
+                    <!-- Стартовое положение рук (пунктир) -->
+                    <line x1="207" y1="62" x2="148" y2="54" stroke="#9CA3AF" stroke-width="4" stroke-dasharray="4 4" stroke-linecap="round"/>
+                    <!-- Финишное положение прямых рук у коленей -->
+                    <line x1="207" y1="62" x2="188" y2="108" stroke="#1F2937" stroke-width="6" stroke-linecap="round"/>
+                    <!-- Дуга траектории -->
+                    <path d="M150 64 Q152 94 178 106" stroke="#2563EB" stroke-width="2" fill="none" stroke-linecap="round"/>
+                    <path d="M172 107 L179 106 L176 100" stroke="#2563EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <text x="160" y="170" text-anchor="middle" fill="#6B7280" font-size="10.5" font-weight="500">Локти зафиксированы • Пауза 1 сек у коленей</text>
+                </svg>`
+            },
+            {
+                id: 7,
+                block: 'band',
+                blockLabel: 'Блок 3 • Резинка',
+                title: '7. Сгибания рук с резинкой («Молотки»)',
+                setsCount: 3,
+                scheme: { 1: '3 × 15', 2: '3 × 16', 3: '3 × 18' },
+                rest: 60,
+                muscles: 'Плечелучевая (предплечье), брахиалис, бицепс',
+                steps: [
+                    'Встань двумя ногами на середину резинки, держи концы нейтральным хватом (большие пальцы вверх).',
+                    'Прижми локти к бокам корпуса и держи их неподвижно.',
+                    'Сгибай руки к плечам, делай паузу 1 сек наверху и плавно опускай вниз.'
+                ],
+                cue: 'Не помогай спиной и не выводи локти вперед.',
+                svg: `
+                <svg viewBox="0 0 320 180" class="w-full h-auto block" fill="none">
+                    <rect width="320" height="180" rx="14" fill="#F3F4F6"/>
+                    <line x1="60" y1="154" x2="260" y2="154" stroke="#D1D5DB" stroke-width="2" stroke-linecap="round"/>
+                    <!-- Резинка под ногами и к кистям -->
+                    <line x1="142" y1="152" x2="178" y2="152" stroke="#2563EB" stroke-width="3.5"/>
+                    <line x1="142" y1="152" x2="128" y2="66" stroke="#2563EB" stroke-width="2.5"/>
+                    <line x1="178" y1="152" x2="192" y2="66" stroke="#2563EB" stroke-width="2.5"/>
+                    <!-- Человек -->
+                    <circle cx="160" cy="36" r="11" fill="#1F2937"/>
+                    <rect x="145" y="50" width="30" height="48" rx="6" fill="#1F2937"/>
+                    <path d="M150 98 L146 152 M170 98 L174 152" stroke="#1F2937" stroke-width="6" stroke-linecap="round"/>
+                    <!-- Локти прижаты, руки согнуты -->
+                    <path d="M144 58 L138 88 L128 66" stroke="#1F2937" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M176 58 L182 88 L192 66" stroke="#1F2937" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                    <!-- Выделение предплечий и бицепса -->
+                    <circle cx="133" cy="77" r="5.5" fill="#E85D4A"/>
+                    <circle cx="187" cy="77" r="5.5" fill="#E85D4A"/>
+                    <!-- Стрелки вверх -->
+                    <path d="M114 90 Q110 74 118 64" stroke="#2563EB" stroke-width="1.8" stroke-linecap="round"/>
+                    <path d="M206 90 Q210 74 202 64" stroke="#2563EB" stroke-width="1.8" stroke-linecap="round"/>
+                    <text x="160" y="170" text-anchor="middle" fill="#6B7280" font-size="10.5" font-weight="500">Большие пальцы вверх • Локти прижаты</text>
+                </svg>`
+            },
+            {
+                id: 8,
+                block: 'band',
+                blockLabel: 'Блок 3 • Резинка',
+                title: '8. Боковое давление с резинкой',
+                setsCount: 3,
+                scheme: { 1: '3 × 12 на руку', 2: '3 × 14 на руку', 3: '3 × 15 на руку' },
+                rest: 45,
+                muscles: 'Сгибатели запястья, пронатор, связки локтя',
+                steps: [
+                    'Закрепи резинку сбоку чуть ниже уровня плеч, встань боком и натяни ленту.',
+                    'Прижми локоть к ребрам перед собой, подкрути кисть слегка на себя.',
+                    'Плавно продавливай резинку вбок внутрь к центру корпуса и медленно возвращай обратно.'
+                ],
+                cue: 'Движение плавное, без рывков и отрыва локтя от корпуса.',
+                svg: `
+                <svg viewBox="0 0 320 180" class="w-full h-auto block" fill="none">
+                    <rect width="320" height="180" rx="14" fill="#F3F4F6"/>
+                    <!-- Опора крепления сбоку -->
+                    <rect x="34" y="64" width="10" height="32" rx="3" fill="#4B5563"/>
+                    <!-- Резинка горизонтально -->
+                    <line x1="44" y1="80" x2="196" y2="80" stroke="#2563EB" stroke-width="3" stroke-linecap="round"/>
+                    <!-- Корпус (вид спереди) -->
+                    <circle cx="196" cy="38" r="11" fill="#1F2937"/>
+                    <rect x="174" y="54" width="44" height="56" rx="8" fill="#1F2937"/>
+                    <path d="M184 110 L184 150 M208 110 L208 150" stroke="#1F2937" stroke-width="6.5" stroke-linecap="round"/>
+                    <!-- Рабочая рука: локоть у ребер, кисть идет к центру -->
+                    <path d="M174 64 L170 96 L196 80" stroke="#374151" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+                    <!-- Акцент предплечье/связки -->
+                    <ellipse cx="183" cy="88" rx="9" ry="5" transform="rotate(-30 183 88)" fill="#E85D4A"/>
+                    <!-- Стрелка бокового давления внутрь -->
+                    <path d="M140 66 L192 66 M187 62 L192 66 L187 70" stroke="#2563EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <text x="160" y="169" text-anchor="middle" fill="#6B7280" font-size="10.5" font-weight="500">Локоть прижат • Кисть подкручена на себя</text>
+                </svg>`
+            },
+            {
+                id: 9,
+                block: 'band',
+                blockLabel: 'Блок 3 • Резинка',
+                title: '9. Шраги с резинкой',
+                setsCount: 3,
+                scheme: { 1: '3 × 15', 2: '3 × 18', 3: '3 × 20' },
+                rest: 60,
+                muscles: 'Верхний пучок трапециевидной мышцы',
+                steps: [
+                    'Встань двумя ногами на середину резинки (чем шире ноги — тем выше натяжение).',
+                    'Держи концы прямыми руками по бокам, спина ровная.',
+                    'Тяни плечи строго вверх к ушам, задержись на 1,5 сек наверху и плавно опусти.'
+                ],
+                cue: 'Не сгибай локти и не совершай круговых вращений плечами.',
+                svg: `
+                <svg viewBox="0 0 320 180" class="w-full h-auto block" fill="none">
+                    <rect width="320" height="180" rx="14" fill="#F3F4F6"/>
+                    <line x1="65" y1="154" x2="255" y2="154" stroke="#D1D5DB" stroke-width="2" stroke-linecap="round"/>
+                    <!-- Резинка -->
+                    <line x1="126" y1="152" x2="194" y2="152" stroke="#2563EB" stroke-width="3.5"/>
+                    <line x1="126" y1="152" x2="124" y2="112" stroke="#2563EB" stroke-width="2.5"/>
+                    <line x1="194" y1="152" x2="196" y2="112" stroke="#2563EB" stroke-width="2.5"/>
+                    <!-- Фигура -->
+                    <circle cx="160" cy="36" r="11.5" fill="#1F2937"/>
+                    <!-- Трапеции у шеи (акцент) -->
+                    <polygon points="153,46 126,64 153,66" fill="#E85D4A"/>
+                    <polygon points="167,46 194,64 167,66" fill="#E85D4A"/>
+                    <!-- Торс и прямые руки -->
+                    <rect x="136" y="64" width="48" height="48" rx="7" fill="#1F2937"/>
+                    <line x1="128" y1="64" x2="124" y2="112" stroke="#1F2937" stroke-width="6" stroke-linecap="round"/>
+                    <line x1="192" y1="64" x2="196" y2="112" stroke="#1F2937" stroke-width="6" stroke-linecap="round"/>
+                    <path d="M146 112 L144 152 M174 112 L176 152" stroke="#1F2937" stroke-width="6" stroke-linecap="round"/>
+                    <!-- Стрелки вверх -->
+                    <path d="M110 70 L110 48 M106 53 L110 48 L114 53" stroke="#2563EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M210 70 L210 48 M206 53 L210 48 L214 53" stroke="#2563EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <text x="160" y="170" text-anchor="middle" fill="#6B7280" font-size="10.5" font-weight="500">Строго вверх к ушам • Пауза 1,5 сек</text>
+                </svg>`
+            },
+            {
+                id: 10,
+                block: 'legs',
+                blockLabel: 'Блок 4 • Ноги',
+                title: '10. Болгарские сплит-приседания',
+                setsCount: 3,
+                scheme: { 1: '3 × 10 на ногу', 2: '3 × 12 на ногу', 3: '3 × 12 (+резинка)' },
+                rest: 90,
+                muscles: 'Квадрицепсы, ягодицы',
+                steps: [
+                    'Встань спиной к дивану/стулу на расстоянии шага, положи подъем задней стопы на опору.',
+                    'Держи корпус вертикально, опускайся вниз, пока колено задней ноги почти не коснется пола.',
+                    'Мощно поднимись вверх, давя всей стопой передней ноги. При необходимости добавь резинку под переднюю стопу и на плечи.'
+                ],
+                cue: 'Колено передней ноги движется по линии носка и не заваливается внутрь.',
+                svg: `
+                <svg viewBox="0 0 320 180" class="w-full h-auto block" fill="none">
+                    <rect width="320" height="180" rx="14" fill="#F3F4F6"/>
+                    <line x1="30" y1="152" x2="290" y2="152" stroke="#D1D5DB" stroke-width="2" stroke-linecap="round"/>
+                    <!-- Опора (стул/диван) -->
+                    <rect x="44" y="106" width="54" height="46" rx="6" fill="#E5E7EB" stroke="#9CA3AF" stroke-width="2"/>
+                    <!-- Корпус вертикально -->
+                    <circle cx="174" cy="40" r="10.5" fill="#1F2937"/>
+                    <line x1="174" y1="53" x2="174" y2="98" stroke="#1F2937" stroke-width="8" stroke-linecap="round"/>
+                    <!-- Передняя рабочая нога -->
+                    <path d="M174 98 L222 100 L222 150" stroke="#1F2937" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+                    <!-- Акцент на квадрицепс -->
+                    <ellipse cx="198" cy="94" rx="16" ry="5.5" fill="#E85D4A"/>
+                    <!-- Задняя нога на опоре -->
+                    <path d="M174 98 L144 138 L94 106" stroke="#6B7280" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <!-- Вертикальная стрелка -->
+                    <path d="M254 88 L254 126 M250 93 L254 88 L258 93 M250 121 L254 126 L258 121" stroke="#2563EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <text x="160" y="170" text-anchor="middle" fill="#6B7280" font-size="10.5" font-weight="500">Корпус ровно • Колено задней почти до пола</text>
+                </svg>`
+            },
+            {
+                id: 11,
+                block: 'legs',
+                blockLabel: 'Блок 4 • Ноги',
+                title: '11. Перекаты с пятки на носок на опоре',
+                setsCount: 3,
+                scheme: { 1: '3 × 20', 2: '3 × 22', 3: '3 × 25' },
+                rest: 60,
+                muscles: 'Икроножная мышца (сзади), большеберцовая (спереди)',
+                steps: [
+                    'Встань передней частью стоп на порог, книгу или ступеньку, слегка придерживаясь за стену.',
+                    'Опусти пятки ниже уровня опоры, затем максимально высоко поднимись на носки (пауза 1 сек).',
+                    'Перекатись назад на пятки и максимально потяни носки вверх на себя (пауза 1 сек).'
+                ],
+                cue: 'Работай без пружинящих рывков, фиксируя обе крайние точки.',
+                svg: `
+                <svg viewBox="0 0 320 180" class="w-full h-auto block" fill="none">
+                    <rect width="320" height="180" rx="14" fill="#F3F4F6"/>
+                    <line x1="40" y1="148" x2="280" y2="148" stroke="#D1D5DB" stroke-width="2" stroke-linecap="round"/>
+                    <!-- Возвышенность / ступенька -->
+                    <rect x="132" y="128" width="76" height="20" rx="4" fill="#E5E7EB" stroke="#9CA3AF" stroke-width="2"/>
+                    <!-- Голень -->
+                    <line x1="164" y1="28" x2="164" y2="112" stroke="#1F2937" stroke-width="9" stroke-linecap="round"/>
+                    <!-- Икроножная (сзади) и передняя большеберцовая (спереди) -->
+                    <ellipse cx="154" cy="64" rx="7" ry="22" fill="#E85D4A"/>
+                    <ellipse cx="171" cy="70" rx="4" ry="20" fill="#2563EB" opacity="0.8"/>
+                    <!-- Стопа в подъеме на носок -->
+                    <path d="M164 112 L182 126 L196 126" stroke="#1F2937" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+                    <!-- Пунктир: пятка вниз / перекат -->
+                    <path d="M164 112 L144 140" stroke="#9CA3AF" stroke-width="4" stroke-dasharray="4 3" stroke-linecap="round"/>
+                    <!-- Стрелка переката -->
+                    <path d="M226 94 L226 134 M222 99 L226 94 L230 99 M222 129 L226 134 L230 129" stroke="#2563EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <text x="160" y="168" text-anchor="middle" fill="#6B7280" font-size="10.5" font-weight="500">На носок (1 сек) → На пятку носок вверх (1 сек)</text>
+                </svg>`
+            },
+            {
+                id: 12,
+                block: 'core',
+                blockLabel: 'Блок 5 • Пресс и хват',
+                title: '12. Подъемы ног в висе с подкруткой таза',
+                setsCount: 3,
+                scheme: { 1: '3 × 12', 2: '3 × 14', 3: '3 × 15' },
+                rest: 60,
+                muscles: 'Нижняя и средняя часть прямой мышцы живота',
+                steps: [
+                    'Повисни на турнике, полностью погасив раскачку корпуса.',
+                    'Поднимай прямые или чуть согнутые ноги выше параллели с полом.',
+                    'В верхней точке обязательно подкрути таз вверх к груди, округляя поясницу. Плавно опусти.'
+                ],
+                cue: 'Без подкручивания таза нагрузка уходит в сгибатели бедра, а не в пресс.',
+                svg: `
+                <svg viewBox="0 0 320 180" class="w-full h-auto block" fill="none">
+                    <rect width="320" height="180" rx="14" fill="#F3F4F6"/>
+                    <!-- Турник -->
+                    <circle cx="122" cy="24" r="5.5" fill="#374151"/>
+                    <!-- Руки и голова -->
+                    <line x1="122" y1="24" x2="122" y2="58" stroke="#1F2937" stroke-width="6" stroke-linecap="round"/>
+                    <circle cx="136" cy="50" r="10" fill="#1F2937"/>
+                    <!-- Спина скруглена в пояснице -->
+                    <path d="M122 58 Q116 86 138 102" stroke="#1F2937" stroke-width="8" stroke-linecap="round"/>
+                    <!-- Акцент на пресс -->
+                    <ellipse cx="136" cy="82" rx="6" ry="15" transform="rotate(-14 136 82)" fill="#E85D4A"/>
+                    <!-- Ноги подняты выше параллели -->
+                    <path d="M138 102 L184 86 L216 64" stroke="#1F2937" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+                    <!-- Стрелка подкрутки таза -->
+                    <path d="M158 112 Q178 108 184 94" stroke="#2563EB" stroke-width="2" fill="none" stroke-linecap="round"/>
+                    <path d="M179 97 L184 94 L186 100" stroke="#2563EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <text x="160" y="166" text-anchor="middle" fill="#6B7280" font-size="10.5" font-weight="500">Округляй поясницу • Подкручивай таз вверх</text>
+                </svg>`
+            },
+            {
+                id: 13,
+                block: 'core',
+                blockLabel: 'Блок 5 • Пресс и хват',
+                title: '13. «Молитва» (скручивания с резинкой)',
+                setsCount: 3,
+                scheme: { 1: '3 × 15', 2: '3 × 15 (туже)', 3: '3 × 18 (туже)' },
+                rest: 60,
+                muscles: 'Верхние и средние сегменты пресса',
+                steps: [
+                    'Закрепи резинку наверху, встань на колени спиной к опоре и прижми концы резинки у висков.',
+                    'Зафиксируй бедра вертикально — не опускай таз на пятки.',
+                    'Скручивай спину дугой, притягивая грудную клетку к тазу. Руки неподвижны.'
+                ],
+                cue: 'Не наклоняйся с прямой спиной — сгибай именно позвоночник дугой.',
+                svg: `
+                <svg viewBox="0 0 320 180" class="w-full h-auto block" fill="none">
+                    <rect width="320" height="180" rx="14" fill="#F3F4F6"/>
+                    <!-- Опора сверху -->
+                    <circle cx="52" cy="24" r="5" fill="#374151"/>
+                    <!-- Коврик -->
+                    <rect x="86" y="146" width="160" height="5" rx="2.5" fill="#CBD5E1"/>
+                    <!-- Голени и вертикальные бедра -->
+                    <path d="M126 144 L172 144 L172 102" stroke="#1F2937" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <!-- Скрученный дугой корпус -->
+                    <path d="M172 102 Q180 70 212 78" stroke="#1F2937" stroke-width="8" stroke-linecap="round"/>
+                    <!-- Акцент на пресс -->
+                    <circle cx="192" cy="92" r="9.5" fill="#E85D4A"/>
+                    <!-- Голова и руки у висков -->
+                    <circle cx="222" cy="86" r="10" fill="#1F2937"/>
+                    <path d="M204 75 L218 73 L214 86" stroke="#374151" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <!-- Резинка натянута -->
+                    <line x1="52" y1="24" x2="216" y2="74" stroke="#2563EB" stroke-width="3" stroke-linecap="round"/>
+                    <text x="160" y="170" text-anchor="middle" fill="#6B7280" font-size="10.5" font-weight="500">Таз неподвижен • Скручивание спины дугой</text>
+                </svg>`
+            },
+            {
+                id: 14,
+                block: 'core',
+                blockLabel: 'Блок 5 • Пресс и хват',
+                title: '14. Круглый нейлоновый эспандер (35 / 40 кг)',
+                setsCount: 4,
+                scheme: { 1: '3×8–10 (40 кг) + 1×20 (35 кг)', 2: '3×10 (40 кг) + 1×20 (35 кг)', 3: '3×12 (40 кг) + 1×22 (35 кг)' },
+                rest: 90,
+                muscles: 'Сгибатели пальцев, кисть, предплечья',
+                steps: [
+                    'Установи хват на жесткую ось (40 кг): сделай 3 подхода мощных, полных сжатий до касания внутренних стенок кольца.',
+                    'Акцентируй усилие на всех пальцах, особенно на безымянном и мизинце.',
+                    'В последнем 4-м подходе поверни кольцо на сторону 35 кг и сделай добивку с паузой 1–2 сек в сжатом виде.'
+                ],
+                cue: 'Выполняй строго в самом конце тренировки, работая чисто одной рукой.',
+                svg: `
+                <svg viewBox="0 0 320 180" class="w-full h-auto block" fill="none">
+                    <rect width="320" height="180" rx="14" fill="#F3F4F6"/>
+                    <!-- Круглый нейлоновый эспандер (бублик с двумя осями 35 / 40 кг) -->
+                    <circle cx="160" cy="84" r="46" stroke="#1F2937" stroke-width="18"/>
+                    <!-- Внутренний рельефный контур кольца -->
+                    <circle cx="160" cy="84" r="46" stroke="#374151" stroke-width="10" stroke-dasharray="14 6"/>
+                    <!-- Зоны хвата 40 кг (вертикальная ось — жестче) -->
+                    <path d="M144 39 Q160 36 176 39" stroke="#E85D4A" stroke-width="6" stroke-linecap="round"/>
+                    <path d="M144 129 Q160 132 176 129" stroke="#E85D4A" stroke-width="6" stroke-linecap="round"/>
+                    <!-- Зоны хвата 35 кг (горизонтальная ось — мягче) -->
+                    <path d="M115 68 Q112 84 115 100" stroke="#2563EB" stroke-width="6" stroke-linecap="round"/>
+                    <path d="M205 68 Q208 84 205 100" stroke="#2563EB" stroke-width="6" stroke-linecap="round"/>
+                    <!-- Стрелки сжатия по оси 40 кг -->
+                    <path d="M160 12 L160 30 M155 25 L160 30 L165 25" stroke="#E85D4A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M160 154 L160 138 M155 143 L160 138 L165 143" stroke="#E85D4A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <!-- Стрелки сжатия по оси 35 кг -->
+                    <path d="M84 84 L102 84 M97 79 L102 84 L97 89" stroke="#2563EB" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M236 84 L218 84 M223 79 L218 84 L223 89" stroke="#2563EB" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <!-- Подписи осей -->
+                    <text x="160" y="88" text-anchor="middle" fill="#1F2937" font-size="11" font-weight="700">35 / 40 кг</text>
+                    <rect x="234" y="22" width="66" height="22" rx="6" fill="#FFFFFF" stroke="#E5E7EB"/>
+                    <circle cx="246" cy="33" r="3.5" fill="#E85D4A"/>
+                    <text x="273" y="36.5" text-anchor="middle" fill="#374151" font-size="10" font-weight="600">40 кг</text>
+                    <rect x="234" y="48" width="66" height="22" rx="6" fill="#FFFFFF" stroke="#E5E7EB"/>
+                    <circle cx="246" cy="59" r="3.5" fill="#2563EB"/>
+                    <text x="273" y="62.5" text-anchor="middle" fill="#374151" font-size="10" font-weight="600">35 кг</text>
+                    <text x="160" y="170" text-anchor="middle" fill="#6B7280" font-size="10.5" font-weight="500">Полное сжатие стенок кольца до касания</text>
+                </svg>`
+            }
+        ];
 
-        let stream;
-        let currentTrack = null;
-        let isFlashlightOn = false;
-
-        // Состояние трансформации
-        let translateX = 0;
-        let translateY = 0;
-        let scale = 0.9; // 90%
-        let rotation = 0;
-
-        // Состояние жестов
-        let isDragging = false;
-        let isPinching = false;
-        let lastMouseX, lastMouseY;
-        let startDist, startAngle, startScale, startRotation;
-
-        mainMenu.classList.add('menu-visible');
-        drawingInterface.classList.add('menu-hidden');
-
-        function showModal(title, message) {
-            modalTitle.textContent = title;
-            modalMessage.textContent = message;
-            modalBackdrop.classList.remove('hidden');
+        // Хранение выполненных подходов: { [exerciseId]: [true, false, ...] }
+        let setsState = {};
+        try {
+            const savedSets = localStorage.getItem('workoutPhase1Sets');
+            if (savedSets) setsState = JSON.parse(savedSets);
+            const savedWeek = localStorage.getItem('workoutPhase1Week');
+            if (savedWeek) currentWeekPhase = Number(savedWeek) || 1;
+        } catch (e) {
+            setsState = {};
         }
 
-        modalClose.addEventListener('click', () => {
-            modalBackdrop.classList.add('hidden');
-        });
-        modalBackdrop.addEventListener('click', (e) => {
-            if (e.target === modalBackdrop) {
-                modalBackdrop.classList.add('hidden');
-            }
-        });
-
-        async function startWithCamera() {
+        function saveState() {
             try {
-                stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } });
-                video.srcObject = stream;
-                handleStreamStart('takePhoto');
-            } catch (err) {
-                console.error("Ошибка доступа к камере: ", err);
-                showModal("Ошибка", "Не удалось получить доступ к камере. Убедитесь, что вы предоставили разрешение.");
+                localStorage.setItem('workoutPhase1Sets', JSON.stringify(setsState));
+                localStorage.setItem('workoutPhase1Week', String(currentWeekPhase));
+            } catch (e) {}
+        }
+
+        // Проверка, завершено ли упражнение полностью
+        function isExerciseCompleted(ex) {
+            const arr = setsState[ex.id];
+            if (!arr || arr.length < ex.setsCount) return false;
+            return arr.slice(0, ex.setsCount).every(Boolean);
+        }
+
+        // Переключение конкретного подхода
+        function toggleSet(exId, setIdx, restSec) {
+            const ex = exercisesData.find(e => e.id === exId);
+            if (!ex) return;
+            if (!setsState[exId]) {
+                setsState[exId] = Array(ex.setsCount).fill(false);
+            }
+            const newVal = !setsState[exId][setIdx];
+            setsState[exId][setIdx] = newVal;
+            saveState();
+            renderExercises();
+
+            // Автоматический запуск таймера отдыха при отметке подхода (если не последний подход или просто для удобства)
+            if (newVal && restSec > 0) {
+                startTimer(restSec);
             }
         }
 
-        function startWithGallery() {
-            galleryInput.click();
+        // Отметить/снять всё упражнение целиком
+        function toggleWholeExercise(exId) {
+            const ex = exercisesData.find(e => e.id === exId);
+            if (!ex) return;
+            const currentlyDone = isExerciseCompleted(ex);
+            setsState[exId] = Array(ex.setsCount).fill(!currentlyDone);
+            saveState();
+            renderExercises();
         }
 
-        galleryInput.addEventListener('change', (event) => {
-            const file = event.target.files[0];
-            if (file) {
-                const reader = new FileReader();
-                reader.onload = (e) => {
-                    imageOverlay.src = e.target.result;
-                    imageOverlay.classList.remove('overlay-hidden');
-                    if (!stream) {
-                        startCameraForGallery();
-                    } else {
-                        // Если камера уже работает (например, с режимом "сфоткать")
-                        // Просто переключаем в режим оверлея
-                        handleStreamStart('galleryOverlay');
-                    }
+        // Переключение недель этапа (1-2, 3-4, 5-6)
+        function setWeekPhase(phase) {
+            currentWeekPhase = phase;
+            saveState();
+            updateWeekButtonsUI();
+            renderExercises();
+        }
+
+        function updateWeekButtonsUI() {
+            document.querySelectorAll('.week-btn').forEach(btn => {
+                const isActive = Number(btn.dataset.week) === currentWeekPhase;
+                btn.className = isActive
+                    ? 'week-btn flex-1 sm:flex-none px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-zinc-900 shadow-sm transition'
+                    : 'week-btn flex-1 sm:flex-none px-3 py-1.5 rounded-lg text-xs font-medium text-zinc-500 hover:text-zinc-900 transition';
+            });
+        }
+
+        // Фильтрация по блокам
+        function filterBlock(block) {
+            currentFilter = block;
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                const isActive = btn.dataset.filter === block;
+                btn.className = isActive
+                    ? 'filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-zinc-900 text-white whitespace-nowrap transition'
+                    : 'filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-zinc-100 text-zinc-600 hover:bg-zinc-200 whitespace-nowrap transition';
+            });
+            renderExercises();
+        }
+
+        // Отрисовка всех карточек
+        function renderExercises() {
+            const container = document.getElementById('exercisesContainer');
+            container.innerHTML = '';
+
+            const list = currentFilter === 'all'
+                ? exercisesData
+                : exercisesData.filter(ex => ex.block === currentFilter);
+
+            list.forEach(ex => {
+                const done = isExerciseCompleted(ex);
+                const exSets = setsState[ex.id] || Array(ex.setsCount).fill(false);
+
+                const stepsHtml = ex.steps.map((s, idx) => `
+                    <li class="flex items-start gap-2.5 text-[13px] sm:text-sm text-zinc-700 leading-snug">
+                        <span class="w-5 h-5 rounded-full bg-zinc-100 text-zinc-600 text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">${idx + 1}</span>
+                        <span>${s}</span>
+                    </li>
+                `).join('');
+
+                // Кнопки отметки каждого подхода
+                const setsPillsHtml = ex.setsCount > 1 ? `
+                    <div class="flex items-center gap-1.5 flex-wrap">
+                        <span class="text-[11px] font-medium text-zinc-400 mr-1">Подходы:</span>
+                        ${Array.from({ length: ex.setsCount }).map((_, idx) => {
+                            const checked = Boolean(exSets[idx]);
+                            return `
+                                <button onclick="toggleSet(${ex.id}, ${idx}, ${ex.rest})"
+                                    class="w-8 h-8 rounded-lg text-xs font-semibold transition active:scale-95 flex items-center justify-center border ${
+                                        checked
+                                            ? 'bg-emerald-600 border-emerald-600 text-white'
+                                            : 'bg-white border-zinc-200 text-zinc-700 hover:border-zinc-400'
+                                    }"
+                                    aria-label="Подход ${idx + 1}">
+                                    ${checked ? '✓' : idx + 1}
+                                </button>
+                            `;
+                        }).join('')}
+                    </div>
+                ` : '';
+
+                const restBtnHtml = ex.rest > 0 ? `
+                    <button onclick="startTimer(${ex.rest})" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-zinc-100 hover:bg-zinc-200 text-zinc-700 text-xs font-semibold transition active:scale-95">
+                        <svg class="w-3.5 h-3.5 text-zinc-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                        ${ex.rest}с
+                    </button>
+                ` : '';
+
+                const card = document.createElement('article');
+                card.className = `bg-white rounded-2xl border transition-all duration-200 overflow-hidden ${
+                    done ? 'border-emerald-200 bg-emerald-50/20' : 'border-zinc-200/80 shadow-sm'
+                }`;
+
+                card.innerHTML = `
+                    <div class="p-4 sm:p-5 space-y-4">
+                        <!-- Верхняя строка: категория, объем, галочка -->
+                        <div class="flex items-start justify-between gap-3">
+                            <div class="min-w-0 space-y-1">
+                                <div class="flex flex-wrap items-center gap-1.5">
+                                    <span class="text-[11px] font-semibold uppercase tracking-wide text-zinc-400">${ex.blockLabel}</span>
+                                    <span class="text-zinc-300">•</span>
+                                    <span class="text-xs font-bold text-zinc-900 bg-zinc-100 px-2 py-0.5 rounded-md tabular-nums">${ex.scheme[currentWeekPhase]}</span>
+                                </div>
+                                <h3 class="text-base sm:text-lg font-bold leading-snug ${done ? 'text-zinc-400 line-through' : 'text-zinc-900'}">
+                                    ${ex.title}
+                                </h3>
+                                <p class="text-xs text-zinc-500">${ex.muscles}</p>
+                            </div>
+
+                            <button onclick="toggleWholeExercise(${ex.id})" aria-label="Отметить выполненным"
+                                class="shrink-0 w-10 h-10 rounded-xl border flex items-center justify-center transition active:scale-90 ${
+                                    done
+                                        ? 'bg-emerald-600 border-emerald-600 text-white'
+                                        : 'bg-zinc-50 border-zinc-200 text-zinc-400 hover:border-zinc-400 hover:text-zinc-700'
+                                }">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+                                </svg>
+                            </button>
+                        </div>
+
+                        <!-- Сетка: SVG + шаги техники -->
+                        <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-start">
+                            <div class="md:col-span-5 overflow-hidden rounded-xl border border-zinc-200/60">
+                                ${ex.svg}
+                            </div>
+
+                            <div class="md:col-span-7 space-y-3">
+                                <ul class="space-y-2">
+                                    ${stepsHtml}
+                                </ul>
+
+                                <!-- Краткое правило контроля -->
+                                <div class="rounded-xl bg-zinc-50 border border-zinc-200/70 px-3 py-2 text-xs text-zinc-600 leading-relaxed">
+                                    <span class="font-semibold text-zinc-900">Контроль:</span> ${ex.cue}
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Нижняя панель карточки: трекер подходов + кнопка таймера -->
+                        ${(ex.setsCount > 1 || ex.rest > 0) ? `
+                            <div class="pt-3 border-t border-zinc-100 flex items-center justify-between gap-2 flex-wrap">
+                                ${setsPillsHtml}
+                                ${restBtnHtml}
+                            </div>
+                        ` : ''}
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+
+            updateProgressUI();
+        }
+
+        // Обновление прогресса дня
+        function updateProgressUI() {
+            const total = exercisesData.length;
+            const doneCount = exercisesData.filter(ex => isExerciseCompleted(ex)).length;
+            const pct = Math.round((doneCount / total) * 100);
+
+            document.getElementById('progressPill').textContent = `${doneCount} / ${total}`;
+            document.getElementById('progressBar').style.width = `${pct}%`;
+        }
+
+        // Сброс всех отметок за день
+        function resetProgress() {
+            setsState = {};
+            saveState();
+            renderExercises();
+            showToast('Прогресс сброшен');
+        }
+
+        // Логика встроенного таймера отдыха
+        let timerInterval = null;
+        let totalTime = 90;
+        let timeLeft = 90;
+
+        function formatTime(sec) {
+            const m = Math.floor(sec / 60).toString().padStart(2, '0');
+            const s = (sec % 60).toString().padStart(2, '0');
+            return `${m}:${s}`;
+        }
+
+        function startTimer(seconds) {
+            clearInterval(timerInterval);
+            totalTime = seconds;
+            timeLeft = seconds;
+
+            const display = document.getElementById('timerDisplay');
+            const status = document.getElementById('timerStatus');
+            const stopBtn = document.getElementById('stopTimerBtn');
+            const bg = document.getElementById('timerProgressBg');
+
+            display.textContent = formatTime(timeLeft);
+            status.textContent = 'Идет отдых';
+            stopBtn.classList.remove('hidden');
+            bg.style.width = '100%';
+
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                display.textContent = formatTime(Math.max(0, timeLeft));
+                bg.style.width = `${Math.max(0, (timeLeft / totalTime) * 100)}%`;
+
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    status.textContent = 'Готово';
+                    stopBtn.classList.add('hidden');
+                    bg.style.width = '0%';
+                    playTone();
+                    showToast('Отдых завершен — следующий подход');
                 }
-                reader.readAsDataURL(file);
-            } else if (!imageOverlay.src) { // Если файл не выбран И оверлея нет
-                goBackToMenu();
-            }
-        });
-
-        async function startCameraForGallery() {
-             try {
-                stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } });
-                video.srcObject = stream;
-                handleStreamStart('galleryOverlay');
-            } catch (err) {
-                console.error("Ошибка доступа к камере: ", err);
-                showModal("Ошибка", "Не удалось получить доступ к камере. Убедитесь, что вы предоставили разрешение.");
-            }
+            }, 1000);
         }
 
-    
-        function handleStreamStart(mode) {
-            mainMenu.classList.remove('menu-visible');
-            mainMenu.classList.add('menu-hidden');
-            drawingInterface.classList.remove('menu-hidden');
-            drawingInterface.classList.add('menu-visible');
-
-            currentTrack = stream.getVideoTracks()[0];
-            const capabilities = currentTrack.getCapabilities();
-            if (capabilities.torch) {
-                flashlightBtn.classList.remove('hidden');
-            }
-
-            if (mode === 'takePhoto') {
-                shutterBtn.classList.remove('hidden');
-                controls.classList.add('hidden');
-                imageOverlay.classList.add('overlay-hidden');
-            } else { // 'galleryOverlay'
-                shutterBtn.classList.add('hidden');
-                controls.classList.remove('hidden');
-                imageOverlay.classList.remove('overlay-hidden');
-            }
+        function stopTimer() {
+            clearInterval(timerInterval);
+            document.getElementById('timerDisplay').textContent = '01:30';
+            document.getElementById('timerStatus').textContent = 'Отдых';
+            document.getElementById('stopTimerBtn').classList.add('hidden');
+            document.getElementById('timerProgressBg').style.width = '0%';
         }
 
-        function goBackToMenu() {
-            if (stream) {
-                if (isFlashlightOn) {
-                    toggleFlashlight();
-                }
-                stream.getTracks().forEach(track => track.stop());
-                stream = null;
-                currentTrack = null;
-            }
-            
-            mainMenu.classList.remove('menu-hidden');
-            mainMenu.classList.add('menu-visible');
-            drawingInterface.classList.remove('menu-visible');
-            drawingInterface.classList.add('menu-hidden');
-            
-            flashlightBtn.classList.add('hidden');
-            shutterBtn.classList.add('hidden');
-            controls.classList.add('hidden');
-
-            imageOverlay.src = "";
-            imageOverlay.classList.add('overlay-hidden');
-            galleryInput.value = ""; 
-
-            // Сброс всех ползунков и стилей
-            opacitySlider.value = 0.5;
-            sizeSlider.value = 90;
-            paperSlider.value = 0;
-            
-            imageOverlay.style.opacity = 0.5;
-            imageOverlay.style.filter = 'none';
-
-            // Сброс трансформации
-            translateX = 0;
-            translateY = 0;
-            scale = 0.9;
-            rotation = 0;
-            updateTransform();
+        // Мягкий звуковой сигнал через Web Audio API
+        function playTone() {
+            try {
+                const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(784, ctx.currentTime);
+                gain.gain.setValueAtTime(0.12, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.45);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start();
+                osc.stop(ctx.currentTime + 0.45);
+            } catch (e) {}
         }
 
-        function toggleFlashlight() {
-            if (!currentTrack) return;
-            isFlashlightOn = !isFlashlightOn;
-            currentTrack.applyConstraints({ advanced: [{ torch: isFlashlightOn }] });
-            
-            flashlightBtn.classList.toggle('active', isFlashlightOn);
-            flashIconOn.classList.toggle('hidden', !isFlashlightOn);
-            flashIconOff.classList.toggle('hidden', isFlashlightOn);
+        // Всплывающее уведомление
+        let toastTimeout = null;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            toast.textContent = msg;
+            toast.classList.remove('opacity-0');
+            toast.classList.add('opacity-100');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove('opacity-100');
+                toast.classList.add('opacity-0');
+            }, 2800);
         }
 
-        function takePhoto() {
-            const canvas = document.createElement('canvas');
-            canvas.width = video.videoWidth;
-            canvas.height = video.videoHeight;
-            const ctx = canvas.getContext('2d');
-            ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
-            const dataURL = canvas.toDataURL('image/png');
-            
-            imageOverlay.src = dataURL;
-            imageOverlay.classList.remove('overlay-hidden');
-            
-            shutterBtn.classList.add('hidden');
-            controls.classList.remove('hidden');
-        }
-
-        opacitySlider.addEventListener('input', (e) => {
-            imageOverlay.style.opacity = e.target.value;
-        });
-
-        sizeSlider.addEventListener('input', (e) => {
-            scale = e.target.value / 100;
-            updateTransform();
-        });
-        
-        paperSlider.addEventListener('input', (e) => {
-            const value = e.target.value;
-            if (value == 0) {
-                imageOverlay.style.filter = 'none';
-            } else {
-                const grayscale = value;
-                const contrast = 100 + parseInt(value, 10);
-                const brightness = 1 + (value / 100) * 0.5;
-                imageOverlay.style.filter = `grayscale(${grayscale}%) contrast(${contrast}%) brightness(${brightness}%)`;
-            }
-        });
-
-        function updateTransform() {
-            imageOverlay.style.transform = `translate(calc(-50% + ${translateX}px), calc(-50% + ${translateY}px)) scale(${scale}) rotate(${rotation}deg)`;
-        }
-
-        // --- Логика жестов ---
-
-        function getDist(touches) {
-            const dx = touches[0].clientX - touches[1].clientX;
-            const dy = touches[0].clientY - touches[1].clientY;
-            return Math.sqrt(dx * dx + dy * dy);
-        }
-
-        function getAngle(touches) {
-            const dx = touches[0].clientX - touches[1].clientX;
-            const dy = touches[0].clientY - touches[1].clientY;
-            return Math.atan2(dy, dx) * 180 / Math.PI;
-        }
-
-        function onPointerDown(e) {
-            // Исправлено: не блокируем жесты, если нажатие на контролы
-            if (e.target.closest('#controls')) return;
-            // e.preventDefault(); // Убираем, т.к. мы уже используем touch-action: none в CSS
-
-            if (e.touches) {
-                if (e.touches.length === 2) {
-                    isDragging = false;
-                    isPinching = true;
-                    startDist = getDist(e.touches);
-                    startAngle = getAngle(e.touches);
-                    startScale = scale;
-                    startRotation = rotation;
-                } else if (e.touches.length === 1) {
-                    isPinching = false;
-                    isDragging = true;
-                    lastMouseX = e.touches[0].clientX;
-                    lastMouseY = e.touches[0].clientY;
-                }
-            } else {
-                // Логика для мыши
-                isPinching = false;
-                isDragging = true;
-                lastMouseX = e.clientX;
-                lastMouseY = e.clientY;
-            }
-        }
-
-        function onPointerMove(e) {
-            // Исправлено: не двигаем картинку, если крутим ползунок
-            if (e.target.closest('#controls')) return;
-            // e.preventDefault(); // Убираем, т.к. мы уже используем touch-action: none в CSS
-
-            if (isDragging) {
-                const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-                const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-                
-                const dx = clientX - lastMouseX;
-                const dy = clientY - lastMouseY;
-
-                translateX += dx;
-                translateY += dy;
-
-                lastMouseX = clientX;
-                lastMouseY = clientY;
-
-            } else if (isPinching && e.touches && e.touches.length === 2) {
-                const newDist = getDist(e.touches);
-                const newAngle = getAngle(e.touches);
-
-                scale = startScale * (newDist / startDist);
-                rotation = startRotation + (newAngle - startAngle);
-                
-                // Синхронизируем ползунок
-                sizeSlider.value = scale * 100;
-            }
-
-            if (isDragging || isPinching) {
-                // Запрос к requestAnimationFrame для плавности
-                requestAnimationFrame(updateTransform);
-            }
-        }
-
-        function onPointerUp(e) {
-            isDragging = false;
-            isPinching = false;
-        }
-        
-        // Регистрируем все типы событий
-        // Для мыши
-        drawingInterface.addEventListener('mousedown', onPointerDown);
-        drawingInterface.addEventListener('mousemove', onPointerMove);
-        drawingInterface.addEventListener('mouseup', onPointerUp);
-        drawingInterface.addEventListener('mouseleave', onPointerUp);
-
-        // Для сенсорного ввода
-        // 'passive: false' оставляем, т.к. мы *хотим* отменить стандартное поведение (скролл)
-        // Но 'touch-action: none' в CSS является более современным решением
-        drawingInterface.addEventListener('touchstart', onPointerDown);
-        drawingInterface.addEventListener('touchmove', onPointerMove);
-        drawingInterface.addEventListener('touchend', onPointerUp);
-        drawingInterface.addEventListener('touchcancel', onPointerUp);
-
-        // Дополнительно: обновлять высоту при изменении ориентации
-        window.addEventListener('resize', () => {
-            // Этот обработчик теперь в основном нужен для
-            // обновления 100svh при смене ориентации
-            document.body.style.height = '100svh';
-        });
-
+        window.onload = function() {
+            updateWeekButtonsUI();
+            renderExercises();
+        };
     </script>
 </body>
 </html>
-
