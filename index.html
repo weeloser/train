@@ -119,12 +119,12 @@
                     <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-zinc-900 truncate">Этап 1 • Умный план</h1>
                     <span class="px-2 py-0.5 rounded-full bg-zinc-100 text-zinc-700 text-[11px] font-semibold shrink-0">Через день</span>
                 </div>
-                <p class="text-xs text-zinc-500 mt-0.5" id="headerSubtitle">45–55 мин • Авто-отдых с учётом усталости</p>
+                <p class="text-xs text-zinc-500 mt-0.5" id="headerSubtitle">40–50 мин • Чередование групп (без закисления)</p>
             </div>
 
             <div class="flex items-center gap-2 shrink-0">
                 <div class="px-3 py-1.5 rounded-full bg-zinc-100 text-xs font-bold text-zinc-800 tabular-nums" id="progressPill">
-                    0 / 15
+                    0 / 14
                 </div>
                 <button onclick="resetProgress()" aria-label="Сбросить прогресс" title="Сбросить прогресс дня" class="w-9 h-9 rounded-full bg-zinc-100 hover:bg-zinc-200 text-zinc-600 flex items-center justify-center transition active:scale-95">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -142,25 +142,25 @@
         <!-- Фильтры разделов -->
         <div class="max-w-3xl mx-auto px-4 py-2.5 flex gap-1.5 overflow-x-auto no-scrollbar">
             <button onclick="filterBlock('all')" data-filter="all" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-zinc-900 text-white whitespace-nowrap transition">
-                Все
+                Все (по порядку)
             </button>
             <button onclick="filterBlock('warmup')" data-filter="warmup" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-zinc-100 text-zinc-600 hover:bg-zinc-200 whitespace-nowrap transition">
                 Разминка
             </button>
             <button onclick="filterBlock('push')" data-filter="push" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-zinc-100 text-zinc-600 hover:bg-zinc-200 whitespace-nowrap transition">
-                1. Грудь и трицепс
+                Жим и плечи
             </button>
             <button onclick="filterBlock('pull')" data-filter="pull" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-zinc-100 text-zinc-600 hover:bg-zinc-200 whitespace-nowrap transition">
-                2. Турник
-            </button>
-            <button onclick="filterBlock('band')" data-filter="band" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-zinc-100 text-zinc-600 hover:bg-zinc-200 whitespace-nowrap transition">
-                3. Резинка
+                Спина и турник
             </button>
             <button onclick="filterBlock('legs')" data-filter="legs" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-zinc-100 text-zinc-600 hover:bg-zinc-200 whitespace-nowrap transition">
-                4. Ноги
+                Ноги
             </button>
             <button onclick="filterBlock('core')" data-filter="core" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-zinc-100 text-zinc-600 hover:bg-zinc-200 whitespace-nowrap transition">
-                5. Пресс и хват
+                Пресс
+            </button>
+            <button onclick="filterBlock('arms')" data-filter="arms" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-zinc-100 text-zinc-600 hover:bg-zinc-200 whitespace-nowrap transition">
+                Руки и хват
             </button>
         </div>
     </header>
@@ -195,7 +195,7 @@
             <div class="grid grid-cols-3 gap-2 pt-2 border-t border-zinc-100 text-center">
                 <div class="py-1">
                     <div class="text-[11px] text-zinc-500">Рабочих подходов</div>
-                    <div class="text-xs sm:text-sm font-bold text-zinc-900 mt-0.5 tabular-nums" id="phaseTotalSets">41</div>
+                    <div class="text-xs sm:text-sm font-bold text-zinc-900 mt-0.5 tabular-nums" id="phaseTotalSets">40 подх.</div>
                 </div>
                 <div class="py-1 border-x border-zinc-100">
                     <div class="text-[11px] text-zinc-500">Запас (RIR)</div>
@@ -283,31 +283,7 @@
 
     <script>
         // =========================================================================
-        // КОНФИГУРАЦИЯ ФАЗ ПРОГРЕССИИ (1–2 нед., 2–4 нед., 4–6 нед.)
-        // =========================================================================
-        const phaseMeta = {
-            1: {
-                desc: 'Адаптация мышц и связок: ровный объём, запас 2 повторения, идеальная техника.',
-                rir: '2 повт.',
-                focus: 'Техника'
-            },
-            2: {
-                desc: 'Умный рост объёма: +1 подход в ключевой базе, рост повторений там, где связки не перегружаются.',
-                rir: '1–2 повт.',
-                focus: 'Объём (+подх.)'
-            },
-            3: {
-                desc: 'Пиковая плотность: добавлены паузы в пике, замедленные опускания и утяжеление резинкой.',
-                rir: '1 повт.',
-                focus: 'Сила + темп'
-            }
-        };
-
-        let currentWeekPhase = 1;
-        let currentFilter = 'all';
-
-        // =========================================================================
-        // БАЗА УПРАЖНЕНИЙ С УМНОЙ ПРОГРЕССИЕЙ, УМНЫМ ОТДЫХОМ И ПОДРОБНЫМИ ГАЙДАМИ
+        // БАЗА УПРАЖНЕНИЙ С УМНЫМ ЧЕРЕДОВАНИЕМ ГРУПП (ПУЛОВЕР УБРАН)
         // =========================================================================
         const exercisesData = [
             {
@@ -323,7 +299,7 @@
                 },
                 restProfile: {
                     betweenSets: [0],
-                    afterExercise: { seconds: 0, reason: 'Разминка готова — переходи к отжиманиям!' }
+                    afterExercise: { seconds: 0, reason: 'Разминка готова — начинаем с отжиманий!' }
                 },
                 steps: [
                     'Плавные вращения кистями, локтями, плечами (2 минуты особого внимания плечам), тазом, коленями и голеностопом.',
@@ -365,7 +341,7 @@
             {
                 id: 1,
                 block: 'push',
-                blockLabel: 'Блок 1 • Грудь и трицепс',
+                blockLabel: 'Грудь • Жим',
                 title: '1. Обычные отжимания на кулаках',
                 muscles: 'Грудные мышцы, трицепсы, передние дельты, кор',
                 phases: {
@@ -375,7 +351,7 @@
                 },
                 restProfile: {
                     betweenSets: [75, 90, 105, 115],
-                    afterExercise: { seconds: 120, reason: 'Грудь → Трицепс: дай рукам восстановиться 2 мин' }
+                    afterExercise: { seconds: 45, reason: 'Грудь → Спина (антагонисты): 45с подышать и на турник' }
                 },
                 steps: [
                     'Поставь кулаки чуть шире плеч на коврик. Упор строго на 2 костяшки (указательного и среднего пальцев), запястье прямое.',
@@ -429,9 +405,125 @@
             },
             {
                 id: 2,
+                block: 'pull',
+                blockLabel: 'Спина • Турник',
+                title: '2. Широкие подтягивания (прямой хват)',
+                muscles: 'Верх широчайших, большие круглые, ромбовидные, задние дельты',
+                phases: {
+                    1: { sets: 3, text: '3 × 7–8', delta: 'Свежий хват' },
+                    2: { sets: 4, text: '4 × 8', delta: '+1 подход' },
+                    3: { sets: 4, text: '4 × 9–10 (+5с статика в 4-м)', delta: '+повторы • статика' }
+                },
+                restProfile: {
+                    betweenSets: [105, 125, 140],
+                    afterExercise: { seconds: 0, reason: 'Спина → Ноги: отдых не нужен! Верх отдыхает на приседаниях' }
+                },
+                steps: [
+                    'Хват сверху на ~1,5–1,8 ладони шире плеч (не слишком широко, чтобы не нагружать плечи). Клади гриф на основание пальцев.',
+                    'Перед тягой опусти плечи вниз от ушей и слегка сведи лопатки.',
+                    'Тяни верх груди к перекладине за счёт движения локтей вниз к рёбрам, без раскачки ногами.'
+                ],
+                cue: 'Не заводи перекладину за голову и не виси «мешком» на расслабленных плечах внизу.',
+                details: {
+                    biomechanics: 'Широкий прямой хват ставит плечевую кость в плоскость отведения — это включает верхний пучок широчайших и большие круглые мышцы, которые визуально делают спину шире (V-силуэт).',
+                    tempo: '1 сек мощный подъём → 0.5 сек фиксация → 2 сек плавное опускание (не падай вниз).',
+                    mistakes: [
+                        { bad: 'Слишком широкий хват (в 2 раза шире плеч)', good: 'Оптимум — в 1,3–1,5 раза шире плеч. Слишком широкий хват режет амплитуду и провоцирует щелчки в плечевом суставе.' },
+                        { bad: 'Подъём плеч к ушам и «сутулая» тяга бицепсом', good: 'Сначала опусти лопатки вниз (как в обратных шрагах), раскрой грудь вверх к грифу и веди локти к бокам.' },
+                        { bad: 'Захват серединой ладони', good: 'Клади перекладину сразу к основанию пальцев — кожа не защемится складкой, мозолей будет в разы меньше.' }
+                    ],
+                    joints: 'Если после тяжёлого дня в плече появляется лёгкий хруст — сузь хват на 2–3 пальца и не расслабляй плечи до конца в нижней точке (оставляй микро-тонус в лопатках).',
+                    progression: 'В 4–6 неделе после последнего повторения в финальном подходе удерживай подбородок над перекладиной 5–8 секунд и медленно опустись за 4 секунды.'
+                },
+                svg: `
+                <svg viewBox="0 0 340 190" class="w-full h-auto block" fill="none">
+                    <rect width="340" height="190" rx="16" fill="url(#bgStudio)"/>
+                    <!-- Турник -->
+                    <rect x="34" y="20" width="272" height="8" rx="4" fill="url(#barMetal)"/>
+                    <!-- Метки ширины хвата -->
+                    <rect x="86" y="18" width="16" height="12" rx="4" fill="#2563EB"/>
+                    <rect x="238" y="18" width="16" height="12" rx="4" fill="#2563EB"/>
+                    <!-- Голова (вид со спины) -->
+                    <circle cx="170" cy="48" r="12" fill="url(#bodyDark)"/>
+                    <!-- Спина V-силуэт -->
+                    <path d="M132 64 C132 58 208 58 208 64 L189 122 C187 126 153 126 151 122 Z" fill="url(#bodyDark)"/>
+                    <!-- Подсветка широчайших (крылья) и больших круглых -->
+                    <g filter="url(#glowMuscle)">
+                        <path d="M134 66 C144 68 153 84 152 114 C143 108 136 88 134 66 Z" fill="url(#muscleHot)"/>
+                        <path d="M206 66 C196 68 187 84 188 114 C197 108 204 88 206 66 Z" fill="url(#muscleHot)"/>
+                        <ellipse cx="144" cy="70" rx="8" ry="4" transform="rotate(20 144 70)" fill="url(#muscleWarm)"/>
+                        <ellipse cx="196" cy="70" rx="8" ry="4" transform="rotate(-20 196 70)" fill="url(#muscleWarm)"/>
+                    </g>
+                    <!-- Позвоночная линия для анатомичности -->
+                    <line x1="170" y1="64" x2="170" y2="118" stroke="#475569" stroke-width="1.5" stroke-dasharray="3 3"/>
+                    <!-- Руки -->
+                    <path d="M134 66 L94 56 L94 26" stroke="url(#bodyDark)" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M206 66 L246 56 L246 26" stroke="url(#bodyDark)" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <!-- Ноги -->
+                    <path d="M161 122 L159 158 M179 122 L181 158" stroke="url(#bodyDark)" stroke-width="8" stroke-linecap="round"/>
+                    <!-- Векторы тяги локтей вниз к ребрам -->
+                    <path d="M74 54 Q74 80 104 94" stroke="#2563EB" stroke-width="2.2" fill="none" marker-end="url(#arrowBlue)"/>
+                    <path d="M266 54 Q266 80 236 94" stroke="#2563EB" stroke-width="2.2" fill="none" marker-end="url(#arrowBlue)"/>
+                    <!-- Подпись -->
+                    <rect x="44" y="166" width="252" height="17" rx="8.5" fill="#FFFFFF" fill-opacity="0.9"/>
+                    <text x="170" y="178" text-anchor="middle" fill="#475569" font-size="10" font-weight="600">Вид со спины • Хват ~1,5 шире плеч • Локти вниз</text>
+                </svg>`
+            },
+            {
+                id: 3,
+                block: 'legs',
+                blockLabel: 'Ноги • Мост отдыха для верха',
+                title: '3. Болгарские сплит-приседания',
+                muscles: 'Квадрицепсы, большие ягодичные мышцы, стабилизаторы таза',
+                phases: {
+                    1: { sets: 3, text: '3 × 10 на ногу', delta: null },
+                    2: { sets: 3, text: '3 × 12 на ногу', delta: '+2 повт./ногу' },
+                    3: { sets: 4, text: '4 × 12 (+резинка под стопу)', delta: '+1 подход • +резинка' }
+                },
+                restProfile: {
+                    betweenSets: [75, 95, 110],
+                    afterExercise: { seconds: 30, reason: 'Ноги → Трицепс: 30с выровнять дыхание после приседаний' }
+                },
+                steps: [
+                    'Встань спиной к дивану или стулу на расстоянии широкого шага, положи подъём задней стопы на опору.',
+                    'Держи корпус ровно (или с лёгким наклоном вперёд 10°), опускайся вниз, пока колено задней ноги почти не коснётся пола.',
+                    'Мощно поднимись вверх, давя всей стопой передней ноги. В 4–6 неделе продень резинку под переднюю стопу и накинь на плечи.'
+                ],
+                cue: 'Колено передней ноги идёт по линии носка и не заваливается внутрь.',
+                svg: `
+                <svg viewBox="0 0 340 190" class="w-full h-auto block" fill="none">
+                    <rect width="340" height="190" rx="16" fill="url(#bgStudio)"/>
+                    <ellipse cx="194" cy="154" rx="70" ry="6" fill="url(#floorShadow)"/>
+                    <line x1="28" y1="154" x2="312" y2="154" stroke="#CBD5E1" stroke-width="1.5"/>
+                    <!-- Опора (диван / тумба) -->
+                    <rect x="42" y="102" width="58" height="52" rx="8" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1.8"/>
+                    <line x1="42" y1="114" x2="100" y2="114" stroke="#CBD5E1" stroke-width="1.5"/>
+                    <!-- Задняя нога (в глубине) -->
+                    <path d="M180 98 L150 138 L94 102" stroke="url(#bodyBack)" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <!-- Корпус и голова -->
+                    <circle cx="182" cy="36" r="11" fill="url(#bodyDark)"/>
+                    <path d="M182 50 L180 98" stroke="url(#bodyDark)" stroke-width="13" stroke-linecap="round"/>
+                    <path d="M182 58 L194 84 L182 96" stroke="#475569" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <!-- Передняя рабочая нога -->
+                    <path d="M180 98 L234 100 L236 152" stroke="url(#bodyDark)" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <line x1="236" y1="152" x2="252" y2="152" stroke="url(#bodyDark)" stroke-width="6" stroke-linecap="round"/>
+                    <!-- Подсветка квадрицепса и ягодицы -->
+                    <g filter="url(#glowMuscle)">
+                        <ellipse cx="208" cy="94" rx="18" ry="6.5" fill="url(#muscleHot)"/>
+                        <circle cx="176" cy="98" r="8" fill="url(#muscleWarm)"/>
+                    </g>
+                    <!-- Вектор движения -->
+                    <line x1="274" y1="78" x2="274" y2="128" stroke="#2563EB" stroke-width="2.2" marker-start="url(#arrowBlue)" marker-end="url(#arrowBlue)"/>
+                    <!-- Подпись -->
+                    <rect x="44" y="166" width="252" height="17" rx="8.5" fill="#FFFFFF" fill-opacity="0.9"/>
+                    <text x="170" y="178" text-anchor="middle" fill="#475569" font-size="10" font-weight="600">Вес на передней стопе • Колено не заваливается внутрь</text>
+                </svg>`
+            },
+            {
+                id: 4,
                 block: 'push',
-                blockLabel: 'Блок 1 • Грудь и трицепс',
-                title: '2. Разгибания на трицепс с резинкой (от турника)',
+                blockLabel: 'Трицепс • Мост №2 перед турником',
+                title: '4. Разгибания на трицепс с резинкой (от турника)',
                 muscles: 'Латеральная, медиальная и длинная головки трицепса',
                 phases: {
                     1: { sets: 3, text: '3 × 15', delta: '0% нагрузки на кисть' },
@@ -440,7 +532,7 @@
                 },
                 restProfile: {
                     betweenSets: [60, 75, 90],
-                    afterExercise: { seconds: 45, reason: 'Трицепс → Спина: мышцы-антагонисты, 45с на дыхание' }
+                    afterExercise: { seconds: 45, reason: 'Спина отдохнула 2 упр.! 45с и свежим на нейтральные' }
                 },
                 steps: [
                     'Перекинь резинку сверху через турник, возьмись за два конца нейтральным хватом (ладони смотрят друг на друга, кисти идеально прямые).',
@@ -503,92 +595,26 @@
                 </svg>`
             },
             {
-                id: 3,
+                id: 5,
                 block: 'pull',
-                blockLabel: 'Блок 2 • Турник',
-                title: '3. Широкие подтягивания (прямой хват)',
-                muscles: 'Верх широчайших, большие круглые, ромбовидные, задние дельты',
-                phases: {
-                    1: { sets: 3, text: '3 × 7–8', delta: null },
-                    2: { sets: 4, text: '4 × 8', delta: '+1 подход' },
-                    3: { sets: 4, text: '4 × 9–10 (+5с статика в 4-м)', delta: '+повторы • статика' }
-                },
-                restProfile: {
-                    betweenSets: [105, 125, 140],
-                    afterExercise: { seconds: 150, reason: 'Турник → Турник: усиленный отдых 2:30 для спины и хвата' }
-                },
-                steps: [
-                    'Хват сверху на ~1,5–1,8 ладони шире плеч (не слишком широко, чтобы не нагружать плечи). Клади гриф на основание пальцев.',
-                    'Перед тягой опусти плечи вниз от ушей и слегка сведи лопатки.',
-                    'Тяни верх груди к перекладине за счёт движения локтей вниз к рёбрам, без раскачки ногами.'
-                ],
-                cue: 'Не заводи перекладину за голову и не виси «мешком» на расслабленных плечах внизу.',
-                details: {
-                    biomechanics: 'Широкий прямой хват ставит плечевую кость в плоскость отведения — это включает верхний пучок широчайших и большие круглые мышцы, которые визуально делают спину шире (V-силуэт).',
-                    tempo: '1 сек мощный подъём → 0.5 сек фиксация → 2 сек плавное опускание (не падай вниз).',
-                    mistakes: [
-                        { bad: 'Слишком широкий хват (в 2 раза шире плеч)', good: 'Оптимум — в 1,3–1,5 раза шире плеч. Слишком широкий хват режет амплитуду и провоцирует щелчки в плечевом суставе.' },
-                        { bad: 'Подъём плеч к ушам и «сутулая» тяга бицепсом', good: 'Сначала опусти лопатки вниз (как в обратных шрагах), раскрой грудь вверх к грифу и веди локти к бокам.' },
-                        { bad: 'Захват серединой ладони', good: 'Клади перекладину сразу к основанию пальцев — кожа не защемится складкой, мозолей будет в разы меньше.' }
-                    ],
-                    joints: 'Если после тяжёлого дня в плече появляется лёгкий хруст — сузь хват на 2–3 пальца и не расслабляй плечи до конца в нижней точке (оставляй микро-тонус в лопатках).',
-                    progression: 'В 4–6 неделе после последнего повторения в финальном подходе удерживай подбородок над перекладиной 5–8 секунд и медленно опустись за 4 секунды.'
-                },
-                svg: `
-                <svg viewBox="0 0 340 190" class="w-full h-auto block" fill="none">
-                    <rect width="340" height="190" rx="16" fill="url(#bgStudio)"/>
-                    <!-- Турник -->
-                    <rect x="34" y="20" width="272" height="8" rx="4" fill="url(#barMetal)"/>
-                    <!-- Метки ширины хвата -->
-                    <rect x="86" y="18" width="16" height="12" rx="4" fill="#2563EB"/>
-                    <rect x="238" y="18" width="16" height="12" rx="4" fill="#2563EB"/>
-                    <!-- Голова (вид со спины) -->
-                    <circle cx="170" cy="48" r="12" fill="url(#bodyDark)"/>
-                    <!-- Спина V-силуэт -->
-                    <path d="M132 64 C132 58 208 58 208 64 L189 122 C187 126 153 126 151 122 Z" fill="url(#bodyDark)"/>
-                    <!-- Подсветка широчайших (крылья) и больших круглых -->
-                    <g filter="url(#glowMuscle)">
-                        <path d="M134 66 C144 68 153 84 152 114 C143 108 136 88 134 66 Z" fill="url(#muscleHot)"/>
-                        <path d="M206 66 C196 68 187 84 188 114 C197 108 204 88 206 66 Z" fill="url(#muscleHot)"/>
-                        <ellipse cx="144" cy="70" rx="8" ry="4" transform="rotate(20 144 70)" fill="url(#muscleWarm)"/>
-                        <ellipse cx="196" cy="70" rx="8" ry="4" transform="rotate(-20 196 70)" fill="url(#muscleWarm)"/>
-                    </g>
-                    <!-- Позвоночная линия для анатомичности -->
-                    <line x1="170" y1="64" x2="170" y2="118" stroke="#475569" stroke-width="1.5" stroke-dasharray="3 3"/>
-                    <!-- Руки -->
-                    <path d="M134 66 L94 56 L94 26" stroke="url(#bodyDark)" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/>
-                    <path d="M206 66 L246 56 L246 26" stroke="url(#bodyDark)" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/>
-                    <!-- Ноги -->
-                    <path d="M161 122 L159 158 M179 122 L181 158" stroke="url(#bodyDark)" stroke-width="8" stroke-linecap="round"/>
-                    <!-- Векторы тяги локтей вниз к ребрам -->
-                    <path d="M74 54 Q74 80 104 94" stroke="#2563EB" stroke-width="2.2" fill="none" marker-end="url(#arrowBlue)"/>
-                    <path d="M266 54 Q266 80 236 94" stroke="#2563EB" stroke-width="2.2" fill="none" marker-end="url(#arrowBlue)"/>
-                    <!-- Подпись -->
-                    <rect x="44" y="166" width="252" height="17" rx="8.5" fill="#FFFFFF" fill-opacity="0.9"/>
-                    <text x="170" y="178" text-anchor="middle" fill="#475569" font-size="10" font-weight="600">Вид со спины • Хват ~1,5 шире плеч • Локти вниз</text>
-                </svg>`
-            },
-            {
-                id: 4,
-                block: 'pull',
-                blockLabel: 'Блок 2 • Турник',
-                title: '4. Нейтральные подтягивания (ладони к друг другу)',
+                blockLabel: 'Спина • Турник (после отдыха)',
+                title: '5. Нейтральные подтягивания (ладони к друг другу)',
                 muscles: 'Нижние широчайшие, брахиалис, плечелучевая предплечья',
                 phases: {
-                    1: { sets: 3, text: '3 × 9–10', delta: null },
+                    1: { sets: 3, text: '3 × 9–10', delta: 'После 2 упр. отдыха' },
                     2: { sets: 4, text: '4 × 10', delta: '+1 подход' },
                     3: { sets: 4, text: '4 × 11–12 (негатив 2.5с)', delta: '+повторы • темп' }
                 },
                 restProfile: {
                     betweenSets: [105, 125, 140],
-                    afterExercise: { seconds: 90, reason: 'Хват и спина в работе — отдохни 90с перед шрагами' }
+                    afterExercise: { seconds: 0, reason: 'Спина → Икры: отдых не нужен, сразу на ступеньку!' }
                 },
                 steps: [
                     'Возьмись за параллельные рукояти на ширине плеч (ладони смотрят друг на друга).',
                     'Из полного растяжения плавно тяни грудь максимально высоко к уровню рукоятей.',
                     'Опускайся подконтрольно за 2–2,5 секунды, сохраняя лёгкое напряжение в плечах.'
                 ],
-                cue: 'Самая безопасная и мощная траектория для плеч — работай в полную амплитуду.',
+                cue: 'Самая безопасная и мощная траектория для плеч — теперь хват и спина свежие на все подходы.',
                 svg: `
                 <svg viewBox="0 0 340 190" class="w-full h-auto block" fill="none">
                     <rect width="340" height="190" rx="16" fill="url(#bgStudio)"/>
@@ -621,118 +647,182 @@
                 </svg>`
             },
             {
-                id: 5,
-                block: 'pull',
-                blockLabel: 'Блок 2 • Турник',
-                title: '5. Обратные шраги в висе',
-                muscles: 'Нижняя и средняя трапеция, стабилизаторы плеч',
-                phases: {
-                    1: { sets: 2, text: '2 × 12–15', delta: null },
-                    2: { sets: 2, text: '2 × 15 (пауза 1.5с)', delta: 'Пауза 1.5с' },
-                    3: { sets: 3, text: '3 × 15 (пауза 2с)', delta: '+1 подход • пауза 2с' }
-                },
-                restProfile: {
-                    betweenSets: [60, 75],
-                    afterExercise: { seconds: 90, reason: 'Трапеции → Пуловер: широчайшие снова в деле, 90с' }
-                },
-                steps: [
-                    'Повисни на полностью прямых руках обычным хватом на ширине плеч.',
-                    'Не сгибая локти, опусти плечи вниз от ушей и сведи лопатки — корпус поднимется на 6–8 см.',
-                    'Задержись в верхней точке и плавно вернись в исходный вис.'
-                ],
-                cue: 'Локти на замке — движение исключительно за счёт опускания лопаток.',
-                svg: `
-                <svg viewBox="0 0 340 190" class="w-full h-auto block" fill="none">
-                    <rect width="340" height="190" rx="16" fill="url(#bgStudio)"/>
-                    <!-- Перекладина -->
-                    <rect x="64" y="18" width="212" height="7" rx="3.5" fill="url(#barMetal)"/>
-                    <!-- Прямые руки -->
-                    <line x1="138" y1="24" x2="138" y2="82" stroke="url(#bodyDark)" stroke-width="8" stroke-linecap="round"/>
-                    <line x1="202" y1="24" x2="202" y2="82" stroke="url(#bodyDark)" stroke-width="8" stroke-linecap="round"/>
-                    <!-- Значки прямых локтей -->
-                    <circle cx="138" cy="52" r="4" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.8"/>
-                    <circle cx="202" cy="52" r="4" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.8"/>
-                    <!-- Призрак расслабленного виса (ниже) -->
-                    <circle cx="170" cy="70" r="11" fill="#94A3B8" opacity="0.28"/>
-                    <!-- Активное положение (плечи опущены, корпус поднят) -->
-                    <circle cx="170" cy="56" r="11.5" fill="url(#bodyDark)"/>
-                    <path d="M138 78 L202 78 L192 136 L148 136 Z" fill="url(#bodyDark)"/>
-                    <!-- Подсветка нижней/средней трапеции (ромб) -->
-                    <g filter="url(#glowMuscle)">
-                        <polygon points="150,80 190,80 170,118" fill="url(#muscleHot)"/>
-                    </g>
-                    <!-- Стрелки: плечи вниз, корпус вверх -->
-                    <line x1="116" y1="68" x2="116" y2="94" stroke="#E11D48" stroke-width="2.2" marker-end="url(#arrowRed)"/>
-                    <line x1="224" y1="68" x2="224" y2="94" stroke="#E11D48" stroke-width="2.2" marker-end="url(#arrowRed)"/>
-                    <line x1="170" y1="156" x2="170" y2="140" stroke="#2563EB" stroke-width="2.2" marker-end="url(#arrowBlue)"/>
-                    <text x="102" y="84" text-anchor="end" fill="#E11D48" font-size="8.5" font-weight="700">Плечи</text>
-                    <text x="102" y="94" text-anchor="end" fill="#E11D48" font-size="8.5" font-weight="700">вниз</text>
-                    <!-- Подпись -->
-                    <rect x="44" y="166" width="252" height="17" rx="8.5" fill="#FFFFFF" fill-opacity="0.9"/>
-                    <text x="170" y="178" text-anchor="middle" fill="#475569" font-size="10" font-weight="600">Руки идеально прямые • Здоровье плеч и осанка</text>
-                </svg>`
-            },
-            {
                 id: 6,
-                block: 'band',
-                blockLabel: 'Блок 3 • Резинка',
-                title: '6. Пуловер с резинкой стоя (к бёдрам)',
-                muscles: 'Широчайшие мышцы спины, длинная головка трицепса',
+                block: 'legs',
+                blockLabel: 'Ноги • Икры',
+                title: '6. Подъёмы на носок на одной ноге (с возвышения)',
+                muscles: 'Икроножная и камбаловидная мышцы (глубокое растяжение)',
                 phases: {
-                    1: { sets: 3, text: '3 × 15', delta: null },
-                    2: { sets: 4, text: '4 × 16', delta: '+1 подход' },
-                    3: { sets: 4, text: '4 × 18 (пауза 1.5с внизу)', delta: '+повторы • пауза' }
+                    1: { sets: 3, text: '3 × 12–15 на ногу', delta: null },
+                    2: { sets: 3, text: '3 × 16–18 на ногу', delta: '+3 повт./ногу' },
+                    3: { sets: 4, text: '4 × 15–18 (пауза 2с внизу + 1с наверху)', delta: '+1 подход • пауза' }
                 },
                 restProfile: {
-                    betweenSets: [60, 75, 90],
-                    afterExercise: { seconds: 60, reason: 'Спина → Молотки: короткий отдых 60с для предплечий' }
+                    betweenSets: [45, 60, 70],
+                    afterExercise: { seconds: 0, reason: 'Икры → Плечи: верх свежий, сразу к махам в стороны!' }
                 },
                 steps: [
-                    'Закрепи резинку наверху за турник, отойди назад для натяжения, наклони прямой корпус на 20°.',
-                    'Чуть согни локти и жёстко зафиксируй этот угол на весь подход.',
-                    'Дугой тяни резинку вниз к бёдрам за счёт широчайших. Сделай паузу внизу, прожимая спину.'
+                    'Встань носком ОДНОЙ ноги на порог, толстую книгу или ступеньку (пятка свободно свисает), вторую ногу закинь за лодыжку. Придерживайся рукой за стену для баланса.',
+                    'Медленно опусти пятку максимально ниже опоры до глубокого растяжения икры — сделай паузу 1–2 сек внизу (чтобы убрать пружину).',
+                    'Мощно выжми себя максимально высоко на носок, задержись на 1 сек в пике. Сделай левую, затем сразу правую.'
                 ],
-                cue: 'Не сгибай и не разгибай локти — иначе движение украдёт трицепс.',
+                cue: 'Главный секрет роста икр — пауза в нижней растянутой точке! Без отскока и пружины.',
                 svg: `
                 <svg viewBox="0 0 340 190" class="w-full h-auto block" fill="none">
                     <rect width="340" height="190" rx="16" fill="url(#bgStudio)"/>
-                    <ellipse cx="224" cy="156" rx="44" ry="6" fill="url(#floorShadow)"/>
-                    <line x1="34" y1="156" x2="306" y2="156" stroke="#CBD5E1" stroke-width="1.5"/>
-                    <!-- Верхняя точка крепления -->
-                    <rect x="40" y="16" width="22" height="10" rx="3" fill="url(#barMetal)"/>
-                    <circle cx="51" cy="24" r="4" fill="#2563EB"/>
-                    <!-- Призрак исходной руки и резинки наверху -->
-                    <g opacity="0.25">
-                        <line x1="51" y1="24" x2="146" y2="54" stroke="#2563EB" stroke-width="2.5" stroke-dasharray="4 3"/>
-                        <line x1="212" y1="62" x2="146" y2="54" stroke="#475569" stroke-width="7.5" stroke-linecap="round"/>
+                    <!-- Пол и ступенька/книга -->
+                    <line x1="32" y1="152" x2="308" y2="152" stroke="#CBD5E1" stroke-width="1.5"/>
+                    <rect x="138" y="126" width="88" height="26" rx="5" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1.8"/>
+                    <text x="182" y="143" text-anchor="middle" fill="#64748B" font-size="8.5" font-weight="700">СТУПЕНЬКА</text>
+                    <!-- Стена для опоры рукой -->
+                    <rect x="276" y="24" width="12" height="128" rx="3" fill="#CBD5E1"/>
+                    <!-- Вторая (свободная) нога согнута и убрана назад -->
+                    <path d="M160 32 L152 72 L120 96" stroke="url(#bodyBack)" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <!-- Призрак глубокого растяжения пятки НИЖЕ ступеньки -->
+                    <g opacity="0.35">
+                        <path d="M168 106 L124 140 L148 124" stroke="#E11D48" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 3"/>
                     </g>
-                    <!-- Натянутая резинка внизу -->
-                    <line x1="51" y1="24" x2="194" y2="112" stroke="url(#bandBlue)" stroke-width="4" stroke-linecap="round"/>
-                    <!-- Фигура в лёгком наклоне -->
-                    <circle cx="206" cy="44" r="11" fill="url(#bodyDark)"/>
-                    <path d="M210 58 L228 102" stroke="url(#bodyDark)" stroke-width="13" stroke-linecap="round"/>
-                    <!-- Ноги -->
-                    <path d="M226 104 L218 130 L214 154" stroke="url(#bodyBack)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-                    <path d="M230 104 L236 130 L238 154" stroke="url(#bodyDark)" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/>
-                    <!-- Подсветка широчайших -->
+                    <!-- Рабочая опорная нога в пиковом подъеме -->
+                    <path d="M168 24 L168 106 L160 124 L178 124" stroke="url(#bodyDark)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+                    <!-- Подсветка икроножной и камбаловидной мышц -->
                     <g filter="url(#glowMuscle)">
-                        <ellipse cx="215" cy="82" rx="7" ry="17" transform="rotate(-22 215 82)" fill="url(#muscleHot)"/>
+                        <ellipse cx="159" cy="60" rx="8.5" ry="23" fill="url(#muscleHot)"/>
+                        <ellipse cx="163" cy="86" rx="5.5" ry="14" fill="url(#muscleWarm)"/>
                     </g>
-                    <!-- Активная прямая рука у бедра -->
-                    <path d="M211 63 L194 112" stroke="url(#bodyDark)" stroke-width="8" stroke-linecap="round"/>
-                    <circle cx="194" cy="112" r="4.5" fill="#1D4ED8"/>
-                    <!-- Дуговая траектория -->
-                    <path d="M148 64 Q148 98 182 110" stroke="#2563EB" stroke-width="2.2" fill="none" marker-end="url(#arrowBlue)"/>
+                    <!-- Линия амплитуды пятки -->
+                    <line x1="108" y1="96" x2="108" y2="142" stroke="#2563EB" stroke-width="2.2" marker-start="url(#arrowBlue)" marker-end="url(#arrowBlue)"/>
+                    <text x="98" y="106" text-anchor="end" fill="#2563EB" font-size="8.5" font-weight="700">Пик 1с</text>
+                    <text x="98" y="140" text-anchor="end" fill="#E11D48" font-size="8.5" font-weight="700">Растяж. 2с</text>
                     <!-- Подпись -->
-                    <rect x="44" y="166" width="252" height="17" rx="8.5" fill="#FFFFFF" fill-opacity="0.9"/>
-                    <text x="170" y="178" text-anchor="middle" fill="#475569" font-size="10" font-weight="600">Локти зафиксированы • Тяга дугой к бёдрам</text>
+                    <rect x="38" y="166" width="264" height="17" rx="8.5" fill="#FFFFFF" fill-opacity="0.9"/>
+                    <text x="170" y="178" text-anchor="middle" fill="#475569" font-size="10" font-weight="600">1 нога = двойная нагрузка • Пауза внизу убивает отскок</text>
                 </svg>`
             },
             {
                 id: 7,
-                block: 'band',
-                blockLabel: 'Блок 3 • Резинка',
-                title: '7. Сгибания рук с резинкой («Молотки»)',
+                block: 'push',
+                blockLabel: 'Плечи • Резинка',
+                title: '7. Отведения рук в стороны с резинкой (махи)',
+                muscles: 'Средние дельты (ширина плеч и V-силуэт), надостная мышца',
+                phases: {
+                    1: { sets: 3, text: '3 × 15', delta: 'На ширину плеч' },
+                    2: { sets: 3, text: '3 × 18', delta: '+3 повт.' },
+                    3: { sets: 4, text: '4 × 15–18 (пауза 1с наверху)', delta: '+1 подход • пауза' }
+                },
+                restProfile: {
+                    betweenSets: [50, 65, 75],
+                    afterExercise: { seconds: 0, reason: 'Плечи → Пресс: хват отдохнул 2 упр., переходи на турник!' }
+                },
+                steps: [
+                    'Встань одной или двумя ногами на центр резинки (если резинка тугая для двух рук — делай по одной руке, наступив противоположной ногой).',
+                    'Чуть согни локти (~15°) и выведи руки слегка вперёд на 15–20° (плоскость лопатки), плечи опущены вниз от ушей.',
+                    'Плавно отводи руки в стороны ровно до уровня плеч, ведя движение локтями (мизинец не задирай выше большого пальца). Медленно опускай вниз.'
+                ],
+                cue: 'Не поднимай плечи к ушам (иначе включится верх трапеций) и не закидывай руки рывком спиной.',
+                svg: `
+                <svg viewBox="0 0 340 190" class="w-full h-auto block" fill="none">
+                    <rect width="340" height="190" rx="16" fill="url(#bgStudio)"/>
+                    <ellipse cx="170" cy="156" rx="54" ry="6" fill="url(#floorShadow)"/>
+                    <line x1="42" y1="156" x2="298" y2="156" stroke="#CBD5E1" stroke-width="1.5"/>
+                    <!-- Линия уровня плеч -->
+                    <line x1="54" y1="58" x2="286" y2="58" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="4 4"/>
+                    <text x="292" y="54" text-anchor="end" fill="#64748B" font-size="8" font-weight="700">Уровень плеч</text>
+                    <!-- Резинка под ногами и к кистям -->
+                    <line x1="150" y1="154" x2="190" y2="154" stroke="url(#bandBlue)" stroke-width="4.5" stroke-linecap="round"/>
+                    <line x1="150" y1="154" x2="80" y2="66" stroke="url(#bandBlue)" stroke-width="3.2"/>
+                    <line x1="190" y1="154" x2="260" y2="66" stroke="url(#bandBlue)" stroke-width="3.2"/>
+                    <!-- Призрак опущенных рук -->
+                    <g opacity="0.2">
+                        <line x1="146" y1="60" x2="136" y2="108" stroke="#475569" stroke-width="7.5" stroke-linecap="round"/>
+                        <line x1="194" y1="60" x2="204" y2="108" stroke="#475569" stroke-width="7.5" stroke-linecap="round"/>
+                    </g>
+                    <!-- Голова и корпус -->
+                    <circle cx="170" cy="34" r="11.5" fill="url(#bodyDark)"/>
+                    <path d="M146 54 C146 50 194 50 194 54 L186 108 L154 108 Z" fill="url(#bodyDark)"/>
+                    <!-- Ноги -->
+                    <path d="M160 108 L152 154 M180 108 L188 154" stroke="url(#bodyDark)" stroke-width="8.5" stroke-linecap="round"/>
+                    <!-- Руки в стороны (локти чуть согнуты) -->
+                    <path d="M146 58 L112 60 L80 66" stroke="url(#bodyDark)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M194 58 L228 60 L260 66" stroke="url(#bodyDark)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+                    <!-- Подсветка средних дельт (ширина плеч) -->
+                    <g filter="url(#glowMuscle)">
+                        <ellipse cx="143" cy="57" rx="9" ry="7" transform="rotate(-15 143 57)" fill="url(#muscleHot)"/>
+                        <ellipse cx="197" cy="57" rx="9" ry="7" transform="rotate(15 197 57)" fill="url(#muscleHot)"/>
+                    </g>
+                    <!-- Дуги отведения вверх -->
+                    <path d="M96 106 Q80 90 80 74" stroke="#2563EB" stroke-width="2.2" fill="none" marker-end="url(#arrowBlue)"/>
+                    <path d="M244 106 Q260 90 260 74" stroke="#2563EB" stroke-width="2.2" fill="none" marker-end="url(#arrowBlue)"/>
+                    <!-- Подпись -->
+                    <rect x="38" y="166" width="264" height="17" rx="8.5" fill="#FFFFFF" fill-opacity="0.9"/>
+                    <text x="170" y="178" text-anchor="middle" fill="#475569" font-size="10" font-weight="600">Плечи опущены • Тяни локтями • Если туго — по 1 руке</text>
+                </svg>`
+            },
+            {
+                id: 8,
+                block: 'core',
+                blockLabel: 'Пресс • Турник',
+                title: '8. Подъёмы ног в висе с подкруткой таза',
+                muscles: 'Нижняя и средняя часть прямой мышцы живота, глубокий кор',
+                phases: {
+                    1: { sets: 3, text: '3 × 12', delta: null },
+                    2: { sets: 3, text: '3 × 15', delta: '+3 повт.' },
+                    3: { sets: 4, text: '4 × 14–15 (без провиса вниз)', delta: '+1 подход • контроль' }
+                },
+                restProfile: {
+                    betweenSets: [60, 75, 90],
+                    afterExercise: { seconds: 45, reason: 'Вис → Молотки: дай кистям 45с остыть после турника' }
+                },
+                steps: [
+                    'Повисни на турнике, полностью погасив раскачку. Колени можно держать чуть согнутыми — это снимает нагрузку с поясницы.',
+                    'На выдохе поднимай ноги выше параллели и ОБЯЗАТЕЛЬНО подкручивай таз вверх к груди, округляя поясницу.',
+                    'Плавно опускай ноги за 2 секунды, не бросая их в полный провис (останавливай чуть впереди корпуса).'
+                ],
+                cue: 'Если тянет поясницу — согни колени и не опускай ноги до мёртвого виса.',
+                details: {
+                    biomechanics: 'Прямая мышца живота крепится от грудины к лобковой кости — её единственная задача не «поднимать ноги», а сгибать позвоночник, подтягивая таз к рёбрам. До угла 90° работают в основном сгибатели бедра, а пресс взрывается именно в момент подкрутки таза вверх!',
+                    tempo: '1 сек подъём + мощный выдох в момент подкрутки → 0.5 сек пауза → 2 сек плавное опускание.',
+                    mistakes: [
+                        { bad: 'Махи прямыми ногами только до параллели с прогибом в спине', good: 'Согни колени и дотягивай именно ТАЗ вверх к груди — поясница должна округлиться, а копчик посмотреть вперёд.' },
+                        { bad: 'Бросание ног вниз до полного провиса', good: 'Останавливай ноги в 10–15° впереди линии корпуса — так пресс остаётся под постоянным напряжением, а поясница не дёргается.' },
+                        { bad: 'Сильная раскачка тела на турнике', good: 'Делай паузу 0.5 сек в нижней точке, гася маятник мышцами кора.' }
+                    ],
+                    joints: 'После последнего подхода просто повиси на турнике 15–20 секунд, полностью расслабив спину и таз — это мягко разгрузит поясничный отдел.',
+                    progression: 'Когда 15 подъёмов с согнутыми коленями и чёткой подкруткой таза станут лёгкими — постепенно выпрямляй ноги, удлиняя рычаг.'
+                },
+                svg: `
+                <svg viewBox="0 0 340 190" class="w-full h-auto block" fill="none">
+                    <rect width="340" height="190" rx="16" fill="url(#bgStudio)"/>
+                    <!-- Перекладина -->
+                    <circle cx="122" cy="22" r="6" fill="url(#barMetal)"/>
+                    <line x1="122" y1="22" x2="122" y2="56" stroke="url(#bodyDark)" stroke-width="8" stroke-linecap="round"/>
+                    <!-- Призрак исходного положения (чуть впереди, не провис) -->
+                    <g opacity="0.22">
+                        <path d="M122 56 L124 106 L138 154" stroke="#475569" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+                    </g>
+                    <!-- Голова и скругленная спина/таз -->
+                    <circle cx="138" cy="48" r="10.5" fill="url(#bodyDark)"/>
+                    <path d="M122 56 C114 80 118 98 144 106" stroke="url(#bodyDark)" stroke-width="12.5" stroke-linecap="round"/>
+                    <!-- Подсветка нижнего и среднего пресса -->
+                    <g filter="url(#glowMuscle)">
+                        <path d="M133 66 Q131 86 146 98" stroke="url(#muscleHot)" stroke-width="8" stroke-linecap="round"/>
+                    </g>
+                    <!-- Ноги подняты выше параллели с чуть согнутыми коленями -->
+                    <path d="M144 106 L194 84 L234 68" stroke="url(#bodyDark)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+                    <!-- Акцент подкрутки таза -->
+                    <path d="M158 122 Q186 116 196 96" stroke="#2563EB" stroke-width="2.4" fill="none" marker-end="url(#arrowBlue)"/>
+                    <rect x="200" y="106" width="108" height="32" rx="9" fill="#FFFFFF" stroke="#E2E8F0"/>
+                    <text x="254" y="120" text-anchor="middle" fill="#E11D48" font-size="9" font-weight="700">ГЛАВНОЕ:</text>
+                    <text x="254" y="132" text-anchor="middle" fill="#334155" font-size="8.5" font-weight="600">Подкрутить таз вверх</text>
+                    <!-- Подпись -->
+                    <rect x="44" y="166" width="252" height="17" rx="8.5" fill="#FFFFFF" fill-opacity="0.9"/>
+                    <text x="170" y="178" text-anchor="middle" fill="#475569" font-size="10" font-weight="600">Округляй поясницу • Опускай плавно без провиса</text>
+                </svg>`
+            },
+            {
+                id: 9,
+                block: 'arms',
+                blockLabel: 'Руки • Резинка',
+                title: '9. Сгибания рук с резинкой («Молотки»)',
                 muscles: 'Плечелучевая (предплечье), брахиалис, длинная головка бицепса',
                 phases: {
                     1: { sets: 3, text: '3 × 15', delta: null },
@@ -741,7 +831,7 @@
                 },
                 restProfile: {
                     betweenSets: [50, 65, 80],
-                    afterExercise: { seconds: 75, reason: 'Предплечья → Предплечья: восстанови хват 75с' }
+                    afterExercise: { seconds: 0, reason: 'Руки → Пресс лёжа: отдых не нужен, ложись на коврик!' }
                 },
                 steps: [
                     'Встань двумя ногами на середину резинки (шире ноги = сильнее натяжение), держи концы хватом «молоток» (большие пальцы вверх).',
@@ -781,10 +871,62 @@
                 </svg>`
             },
             {
-                id: 8,
-                block: 'band',
-                blockLabel: 'Блок 3 • Резинка',
-                title: '8. Боковое давление с резинкой',
+                id: 10,
+                block: 'core',
+                blockLabel: 'Пресс • Пол (разгрузка рук)',
+                title: '10. Скручивания лёжа с резинкой',
+                muscles: 'Верхние и средние «кубики» прямой мышцы живота',
+                phases: {
+                    1: { sets: 3, text: '3 × 15–18', delta: null },
+                    2: { sets: 3, text: '3 × 20', delta: '+3 повт.' },
+                    3: { sets: 4, text: '4 × 18–20 (пауза 1.5с + выдох)', delta: '+1 подход • пауза' }
+                },
+                restProfile: {
+                    betweenSets: [50, 65, 75],
+                    afterExercise: { seconds: 0, reason: 'Пресс → Кисть: предплечья свежие, сразу к резинке!' }
+                },
+                steps: [
+                    'Закрепи резинку снизу (за ножку дивана/шкафа), ляг головой к опоре, согни ноги в коленях и удерживай резинку у висков.',
+                    'Плотно прижми поясницу к коврику (зазора под спиной быть не должно).',
+                    'На резком полном выдохе «тсс» оторви только лопатки от пола, скручивая рёбра к тазу. Пауза 1 сек наверху, медленно опустись.'
+                ],
+                cue: 'Не садись полностью корпусом и не тяни резинку руками — поднимаются только лопатки.',
+                svg: `
+                <svg viewBox="0 0 340 190" class="w-full h-auto block" fill="none">
+                    <rect width="340" height="190" rx="16" fill="url(#bgStudio)"/>
+                    <!-- Коврик -->
+                    <rect x="44" y="146" width="256" height="7" rx="3.5" fill="#CBD5E1"/>
+                    <!-- Нижняя опора за головой -->
+                    <rect x="26" y="110" width="16" height="42" rx="4" fill="url(#barMetal)"/>
+                    <!-- Натянутая резинка к вискам -->
+                    <line x1="42" y1="130" x2="112" y2="94" stroke="url(#bandBlue)" stroke-width="3.8" stroke-linecap="round"/>
+                    <!-- Тело: поясница прижата, лопатки скручены дугой -->
+                    <path d="M108 106 Q142 142 188 141" stroke="url(#bodyDark)" stroke-width="12.5" stroke-linecap="round"/>
+                    <!-- Подсветка верхних и средних кубиков -->
+                    <g filter="url(#glowMuscle)">
+                        <ellipse cx="148" cy="128" rx="16" ry="6" transform="rotate(14 148 128)" fill="url(#muscleHot)"/>
+                    </g>
+                    <!-- Согнутые ноги -->
+                    <path d="M188 141 L224 94 L258 141" stroke="url(#bodyDark)" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <line x1="258" y1="141" x2="274" y2="141" stroke="url(#bodyDark)" stroke-width="6" stroke-linecap="round"/>
+                    <!-- Голова и рука, фиксирующая резинку у виска -->
+                    <circle cx="96" cy="94" r="10.5" fill="url(#bodyDark)"/>
+                    <path d="M120 116 L112 94" stroke="#334155" stroke-width="6.5" stroke-linecap="round"/>
+                    <!-- Зеленая метка прижатой поясницы -->
+                    <circle cx="168" cy="144" r="4.5" fill="#10B981"/>
+                    <text x="168" y="160" text-anchor="middle" fill="#059669" font-size="8.5" font-weight="700">Поясница прижата</text>
+                    <!-- Дуга скручивания лопаток -->
+                    <path d="M84 126 Q80 102 94 78" stroke="#2563EB" stroke-width="2.2" fill="none" marker-end="url(#arrowBlue)"/>
+                    <!-- Подпись -->
+                    <rect x="44" y="168" width="252" height="16" rx="8" fill="#FFFFFF" fill-opacity="0.9"/>
+                    <text x="170" y="179" text-anchor="middle" fill="#475569" font-size="10" font-weight="600">Отрыв только лопаток • Резкий выдох «тсс» наверху</text>
+                </svg>`
+            },
+            {
+                id: 11,
+                block: 'arms',
+                blockLabel: 'Руки • Связки и кисть',
+                title: '11. Боковое давление с резинкой',
                 muscles: 'Сгибатели запястья, пронатор, внутренние связки локтя',
                 phases: {
                     1: { sets: 3, text: '3 × 12 на руку', delta: null },
@@ -793,7 +935,7 @@
                 },
                 restProfile: {
                     betweenSets: [45, 60, 75],
-                    afterExercise: { seconds: 45, reason: 'Переход на средние дельты: кистям хватит 45с' }
+                    afterExercise: { seconds: 45, reason: 'Кисть → Шраги в висе: 45с разгрузить пальцы' }
                 },
                 steps: [
                     'Закрепи резинку сбоку чуть ниже уровня плеча, встань боком и отойди до плотного натяжения.',
@@ -845,284 +987,62 @@
                 </svg>`
             },
             {
-                id: 9,
-                block: 'band',
-                blockLabel: 'Блок 3 • Резинка',
-                title: '9. Отведения рук в стороны с резинкой (махи)',
-                muscles: 'Средние дельты (ширина плеч и V-силуэт), надостная мышца',
-                phases: {
-                    1: { sets: 3, text: '3 × 15', delta: 'На ширину плеч' },
-                    2: { sets: 3, text: '3 × 18', delta: '+3 повт.' },
-                    3: { sets: 4, text: '4 × 15–18 (пауза 1с наверху)', delta: '+1 подход • пауза' }
-                },
-                restProfile: {
-                    betweenSets: [50, 65, 75],
-                    afterExercise: { seconds: 0, reason: 'Верх → Ноги: отдых не нужен, сразу к приседаниям!' }
-                },
-                steps: [
-                    'Встань одной или двумя ногами на центр резинки (если резинка тугая для двух рук — делай по одной руке, наступив противоположной ногой).',
-                    'Чуть согни локти (~15°) и выведи руки слегка вперёд на 15–20° (плоскость лопатки), плечи опущены вниз от ушей.',
-                    'Плавно отводи руки в стороны ровно до уровня плеч, ведя движение локтями (мизинец не задирай выше большого пальца). Медленно опускай вниз.'
-                ],
-                cue: 'Не поднимай плечи к ушам (иначе включится верх трапеций) и не закидывай руки рывком спиной.',
-                svg: `
-                <svg viewBox="0 0 340 190" class="w-full h-auto block" fill="none">
-                    <rect width="340" height="190" rx="16" fill="url(#bgStudio)"/>
-                    <ellipse cx="170" cy="156" rx="54" ry="6" fill="url(#floorShadow)"/>
-                    <line x1="42" y1="156" x2="298" y2="156" stroke="#CBD5E1" stroke-width="1.5"/>
-                    <!-- Линия уровня плеч -->
-                    <line x1="54" y1="58" x2="286" y2="58" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="4 4"/>
-                    <text x="292" y="54" text-anchor="end" fill="#64748B" font-size="8" font-weight="700">Уровень плеч</text>
-                    <!-- Резинка под ногами и к кистям -->
-                    <line x1="150" y1="154" x2="190" y2="154" stroke="url(#bandBlue)" stroke-width="4.5" stroke-linecap="round"/>
-                    <line x1="150" y1="154" x2="80" y2="66" stroke="url(#bandBlue)" stroke-width="3.2"/>
-                    <line x1="190" y1="154" x2="260" y2="66" stroke="url(#bandBlue)" stroke-width="3.2"/>
-                    <!-- Призрак опущенных рук -->
-                    <g opacity="0.2">
-                        <line x1="146" y1="60" x2="136" y2="108" stroke="#475569" stroke-width="7.5" stroke-linecap="round"/>
-                        <line x1="194" y1="60" x2="204" y2="108" stroke="#475569" stroke-width="7.5" stroke-linecap="round"/>
-                    </g>
-                    <!-- Голова и корпус -->
-                    <circle cx="170" cy="34" r="11.5" fill="url(#bodyDark)"/>
-                    <path d="M146 54 C146 50 194 50 194 54 L186 108 L154 108 Z" fill="url(#bodyDark)"/>
-                    <!-- Ноги -->
-                    <path d="M160 108 L152 154 M180 108 L188 154" stroke="url(#bodyDark)" stroke-width="8.5" stroke-linecap="round"/>
-                    <!-- Руки в стороны (локти чуть согнуты) -->
-                    <path d="M146 58 L112 60 L80 66" stroke="url(#bodyDark)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-                    <path d="M194 58 L228 60 L260 66" stroke="url(#bodyDark)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-                    <!-- Подсветка средних дельт (ширина плеч) -->
-                    <g filter="url(#glowMuscle)">
-                        <ellipse cx="143" cy="57" rx="9" ry="7" transform="rotate(-15 143 57)" fill="url(#muscleHot)"/>
-                        <ellipse cx="197" cy="57" rx="9" ry="7" transform="rotate(15 197 57)" fill="url(#muscleHot)"/>
-                    </g>
-                    <!-- Дуги отведения вверх -->
-                    <path d="M96 106 Q80 90 80 74" stroke="#2563EB" stroke-width="2.2" fill="none" marker-end="url(#arrowBlue)"/>
-                    <path d="M244 106 Q260 90 260 74" stroke="#2563EB" stroke-width="2.2" fill="none" marker-end="url(#arrowBlue)"/>
-                    <!-- Подпись -->
-                    <rect x="38" y="166" width="264" height="17" rx="8.5" fill="#FFFFFF" fill-opacity="0.9"/>
-                    <text x="170" y="178" text-anchor="middle" fill="#475569" font-size="10" font-weight="600">Плечи опущены • Тяни локтями • Если туго — по 1 руке</text>
-                </svg>`
-            },
-            {
-                id: 10,
-                block: 'legs',
-                blockLabel: 'Блок 4 • Ноги',
-                title: '10. Болгарские сплит-приседания',
-                muscles: 'Квадрицепсы, большие ягодичные мышцы, стабилизаторы таза',
-                phases: {
-                    1: { sets: 3, text: '3 × 10 на ногу', delta: null },
-                    2: { sets: 3, text: '3 × 12 на ногу', delta: '+2 повт./ногу' },
-                    3: { sets: 4, text: '4 × 12 (+резинка под стопу)', delta: '+1 подход • +резинка' }
-                },
-                restProfile: {
-                    betweenSets: [75, 95, 110],
-                    afterExercise: { seconds: 45, reason: 'Квадрицепс → Икры: выровняй дыхание 45с и работай' }
-                },
-                steps: [
-                    'Встань спиной к дивану или стулу на расстоянии широкого шага, положи подъём задней стопы на опору.',
-                    'Держи корпус ровно (или с лёгким наклоном вперёд 10°), опускайся вниз, пока колено задней ноги почти не коснётся пола.',
-                    'Мощно поднимись вверх, давя всей стопой передней ноги. В 4–6 неделе продень резинку под переднюю стопу и накинь на плечи.'
-                ],
-                cue: 'Колено передней ноги идёт по линии носка и не заваливается внутрь.',
-                svg: `
-                <svg viewBox="0 0 340 190" class="w-full h-auto block" fill="none">
-                    <rect width="340" height="190" rx="16" fill="url(#bgStudio)"/>
-                    <ellipse cx="194" cy="154" rx="70" ry="6" fill="url(#floorShadow)"/>
-                    <line x1="28" y1="154" x2="312" y2="154" stroke="#CBD5E1" stroke-width="1.5"/>
-                    <!-- Опора (диван / тумба) -->
-                    <rect x="42" y="102" width="58" height="52" rx="8" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1.8"/>
-                    <line x1="42" y1="114" x2="100" y2="114" stroke="#CBD5E1" stroke-width="1.5"/>
-                    <!-- Задняя нога (в глубине) -->
-                    <path d="M180 98 L150 138 L94 102" stroke="url(#bodyBack)" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/>
-                    <!-- Корпус и голова -->
-                    <circle cx="182" cy="36" r="11" fill="url(#bodyDark)"/>
-                    <path d="M182 50 L180 98" stroke="url(#bodyDark)" stroke-width="13" stroke-linecap="round"/>
-                    <path d="M182 58 L194 84 L182 96" stroke="#475569" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
-                    <!-- Передняя рабочая нога -->
-                    <path d="M180 98 L234 100 L236 152" stroke="url(#bodyDark)" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round"/>
-                    <line x1="236" y1="152" x2="252" y2="152" stroke="url(#bodyDark)" stroke-width="6" stroke-linecap="round"/>
-                    <!-- Подсветка квадрицепса и ягодицы -->
-                    <g filter="url(#glowMuscle)">
-                        <ellipse cx="208" cy="94" rx="18" ry="6.5" fill="url(#muscleHot)"/>
-                        <circle cx="176" cy="98" r="8" fill="url(#muscleWarm)"/>
-                    </g>
-                    <!-- Вектор движения -->
-                    <line x1="274" y1="78" x2="274" y2="128" stroke="#2563EB" stroke-width="2.2" marker-start="url(#arrowBlue)" marker-end="url(#arrowBlue)"/>
-                    <!-- Подпись -->
-                    <rect x="44" y="166" width="252" height="17" rx="8.5" fill="#FFFFFF" fill-opacity="0.9"/>
-                    <text x="170" y="178" text-anchor="middle" fill="#475569" font-size="10" font-weight="600">Вес на передней стопе • Колено не заваливается внутрь</text>
-                </svg>`
-            },
-            {
-                id: 11,
-                block: 'legs',
-                blockLabel: 'Блок 4 • Ноги',
-                title: '11. Подъёмы на носок на одной ноге (с возвышения)',
-                muscles: 'Икроножная и камбаловидная мышцы (глубокое растяжение)',
-                phases: {
-                    1: { sets: 3, text: '3 × 12–15 на ногу', delta: 'Новое • в 2× мощнее' },
-                    2: { sets: 3, text: '3 × 16–18 на ногу', delta: '+3 повт./ногу' },
-                    3: { sets: 4, text: '4 × 15–18 (пауза 2с внизу + 1с наверху)', delta: '+1 подход • пауза' }
-                },
-                restProfile: {
-                    betweenSets: [45, 60, 70],
-                    afterExercise: { seconds: 0, reason: 'Ноги → Пресс: отдых не нужен, сразу на турник!' }
-                },
-                steps: [
-                    'Встань носком ОДНОЙ ноги на порог, толстую книгу или ступеньку (пятка свободно свисает), вторую ногу закинь за лодыжку. Придерживайся рукой за стену для баланса.',
-                    'Медленно опусти пятку максимально ниже опоры до глубокого растяжения икры — сделай паузу 1–2 сек внизу (чтобы убрать пружину).',
-                    'Мощно выжми себя максимально высоко на носок, задержись на 1 сек в пике. Сделай левую, затем сразу правую.'
-                ],
-                cue: 'Главный секрет роста икр — пауза в нижней растянутой точке! Без отскока и пружины.',
-                svg: `
-                <svg viewBox="0 0 340 190" class="w-full h-auto block" fill="none">
-                    <rect width="340" height="190" rx="16" fill="url(#bgStudio)"/>
-                    <!-- Пол и ступенька/книга -->
-                    <line x1="32" y1="152" x2="308" y2="152" stroke="#CBD5E1" stroke-width="1.5"/>
-                    <rect x="138" y="126" width="88" height="26" rx="5" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1.8"/>
-                    <text x="182" y="143" text-anchor="middle" fill="#64748B" font-size="8.5" font-weight="700">СТУПЕНЬКА</text>
-                    <!-- Стена для опоры рукой -->
-                    <rect x="276" y="24" width="12" height="128" rx="3" fill="#CBD5E1"/>
-                    <!-- Вторая (свободная) нога согнута и убрана назад -->
-                    <path d="M160 32 L152 72 L120 96" stroke="url(#bodyBack)" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/>
-                    <!-- Призрак глубокого растяжения пятки НИЖЕ ступеньки -->
-                    <g opacity="0.35">
-                        <path d="M168 106 L124 140 L148 124" stroke="#E11D48" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 3"/>
-                    </g>
-                    <!-- Рабочая опорная нога в пиковом подъеме -->
-                    <path d="M168 24 L168 106 L160 124 L178 124" stroke="url(#bodyDark)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
-                    <!-- Подсветка икроножной и камбаловидной мышц -->
-                    <g filter="url(#glowMuscle)">
-                        <ellipse cx="159" cy="60" rx="8.5" ry="23" fill="url(#muscleHot)"/>
-                        <ellipse cx="163" cy="86" rx="5.5" ry="14" fill="url(#muscleWarm)"/>
-                    </g>
-                    <!-- Линия амплитуды пятки -->
-                    <line x1="108" y1="96" x2="108" y2="142" stroke="#2563EB" stroke-width="2.2" marker-start="url(#arrowBlue)" marker-end="url(#arrowBlue)"/>
-                    <text x="98" y="106" text-anchor="end" fill="#2563EB" font-size="8.5" font-weight="700">Пик 1с</text>
-                    <text x="98" y="140" text-anchor="end" fill="#E11D48" font-size="8.5" font-weight="700">Растяж. 2с</text>
-                    <!-- Подпись -->
-                    <rect x="38" y="166" width="264" height="17" rx="8.5" fill="#FFFFFF" fill-opacity="0.9"/>
-                    <text x="170" y="178" text-anchor="middle" fill="#475569" font-size="10" font-weight="600">1 нога = двойная нагрузка • Пауза внизу убивает отскок</text>
-                </svg>`
-            },
-            {
                 id: 12,
-                block: 'core',
-                blockLabel: 'Блок 5 • Пресс и хват',
-                title: '12. Подъёмы ног в висе с подкруткой таза',
-                muscles: 'Нижняя и средняя часть прямой мышцы живота, глубокий кор',
+                block: 'pull',
+                blockLabel: 'Спина • Стабилизаторы и вытяжение',
+                title: '12. Обратные шраги в висе',
+                muscles: 'Нижняя и средняя трапеция, стабилизаторы плеч, декомпрессия спины',
                 phases: {
-                    1: { sets: 3, text: '3 × 12', delta: null },
-                    2: { sets: 3, text: '3 × 15', delta: '+3 повт.' },
-                    3: { sets: 4, text: '4 × 14–15 (без провиса вниз)', delta: '+1 подход • контроль' }
+                    1: { sets: 2, text: '2 × 12–15', delta: null },
+                    2: { sets: 2, text: '2 × 15 (пауза 1.5с)', delta: 'Пауза 1.5с' },
+                    3: { sets: 3, text: '3 × 15 (пауза 2с)', delta: '+1 подход • пауза 2с' }
                 },
                 restProfile: {
-                    betweenSets: [60, 75, 90],
-                    afterExercise: { seconds: 75, reason: 'Пресс → Пресс: дай мышцам живота отойти 75с' }
+                    betweenSets: [60, 75],
+                    afterExercise: { seconds: 60, reason: 'Вис → Эспандер: 60с чтобы пальцы восстановились на 40 кг' }
                 },
                 steps: [
-                    'Повисни на турнике, полностью погасив раскачку. Колени можно держать чуть согнутыми — это снимает нагрузку с поясницы.',
-                    'На выдохе поднимай ноги выше параллели и ОБЯЗАТЕЛЬНО подкручивай таз вверх к груди, округляя поясницу.',
-                    'Плавно опускай ноги за 2 секунды, не бросая их в полный провис (останавливай чуть впереди корпуса).'
+                    'Повисни на полностью прямых руках обычным хватом на ширине плеч.',
+                    'Не сгибая локти, опусти плечи вниз от ушей и сведи лопатки — корпус поднимется на 6–8 см.',
+                    'Задержись в верхней точке и плавно вернись в исходный вис (отлично растягивает спину под конец тренировки).'
                 ],
-                cue: 'Если тянет поясницу — согни колени и не опускай ноги до мёртвого виса.',
-                details: {
-                    biomechanics: 'Прямая мышца живота крепится от грудины к лобковой кости — её единственная задача не «поднимать ноги», а сгибать позвоночник, подтягивая таз к рёбрам. До угла 90° работают в основном сгибатели бедра, а пресс взрывается именно в момент подкрутки таза вверх!',
-                    tempo: '1 сек подъём + мощный выдох в момент подкрутки → 0.5 сек пауза → 2 сек плавное опускание.',
-                    mistakes: [
-                        { bad: 'Махи прямыми ногами только до параллели с прогибом в спине', good: 'Согни колени и дотягивай именно ТАЗ вверх к груди — поясница должна округлиться, а копчик посмотреть вперёд.' },
-                        { bad: 'Бросание ног вниз до полного провиса', good: 'Останавливай ноги в 10–15° впереди линии корпуса — так пресс остаётся под постоянным напряжением, а поясница не дёргается.' },
-                        { bad: 'Сильная раскачка тела на турнике', good: 'Делай паузу 0.5 сек в нижней точке, гася маятник мышцами кора.' }
-                    ],
-                    joints: 'После последнего подхода просто повиси на турнике 15–20 секунд, полностью расслабив спину и таз — это мягко разгрузит поясничный отдел.',
-                    progression: 'Когда 15 подъёмов с согнутыми коленями и чёткой подкруткой таза станут лёгкими — постепенно выпрямляй ноги, удлиняя рычаг.'
-                },
+                cue: 'Локти на замке — движение исключительно за счёт опускания лопаток.',
                 svg: `
                 <svg viewBox="0 0 340 190" class="w-full h-auto block" fill="none">
                     <rect width="340" height="190" rx="16" fill="url(#bgStudio)"/>
                     <!-- Перекладина -->
-                    <circle cx="122" cy="22" r="6" fill="url(#barMetal)"/>
-                    <line x1="122" y1="22" x2="122" y2="56" stroke="url(#bodyDark)" stroke-width="8" stroke-linecap="round"/>
-                    <!-- Призрак исходного положения (чуть впереди, не провис) -->
-                    <g opacity="0.22">
-                        <path d="M122 56 L124 106 L138 154" stroke="#475569" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
-                    </g>
-                    <!-- Голова и скругленная спина/таз -->
-                    <circle cx="138" cy="48" r="10.5" fill="url(#bodyDark)"/>
-                    <path d="M122 56 C114 80 118 98 144 106" stroke="url(#bodyDark)" stroke-width="12.5" stroke-linecap="round"/>
-                    <!-- Подсветка нижнего и среднего пресса -->
+                    <rect x="64" y="18" width="212" height="7" rx="3.5" fill="url(#barMetal)"/>
+                    <!-- Прямые руки -->
+                    <line x1="138" y1="24" x2="138" y2="82" stroke="url(#bodyDark)" stroke-width="8" stroke-linecap="round"/>
+                    <line x1="202" y1="24" x2="202" y2="82" stroke="url(#bodyDark)" stroke-width="8" stroke-linecap="round"/>
+                    <!-- Значки прямых локтей -->
+                    <circle cx="138" cy="52" r="4" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.8"/>
+                    <circle cx="202" cy="52" r="4" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.8"/>
+                    <!-- Призрак расслабленного виса (ниже) -->
+                    <circle cx="170" cy="70" r="11" fill="#94A3B8" opacity="0.28"/>
+                    <!-- Активное положение (плечи опущены, корпус поднят) -->
+                    <circle cx="170" cy="56" r="11.5" fill="url(#bodyDark)"/>
+                    <path d="M138 78 L202 78 L192 136 L148 136 Z" fill="url(#bodyDark)"/>
+                    <!-- Подсветка нижней/средней трапеции (ромб) -->
                     <g filter="url(#glowMuscle)">
-                        <path d="M133 66 Q131 86 146 98" stroke="url(#muscleHot)" stroke-width="8" stroke-linecap="round"/>
+                        <polygon points="150,80 190,80 170,118" fill="url(#muscleHot)"/>
                     </g>
-                    <!-- Ноги подняты выше параллели с чуть согнутыми коленями -->
-                    <path d="M144 106 L194 84 L234 68" stroke="url(#bodyDark)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
-                    <!-- Акцент подкрутки таза -->
-                    <path d="M158 122 Q186 116 196 96" stroke="#2563EB" stroke-width="2.4" fill="none" marker-end="url(#arrowBlue)"/>
-                    <rect x="200" y="106" width="108" height="32" rx="9" fill="#FFFFFF" stroke="#E2E8F0"/>
-                    <text x="254" y="120" text-anchor="middle" fill="#E11D48" font-size="9" font-weight="700">ГЛАВНОЕ:</text>
-                    <text x="254" y="132" text-anchor="middle" fill="#334155" font-size="8.5" font-weight="600">Подкрутить таз вверх</text>
+                    <!-- Стрелки: плечи вниз, корпус вверх -->
+                    <line x1="116" y1="68" x2="116" y2="94" stroke="#E11D48" stroke-width="2.2" marker-end="url(#arrowRed)"/>
+                    <line x1="224" y1="68" x2="224" y2="94" stroke="#E11D48" stroke-width="2.2" marker-end="url(#arrowRed)"/>
+                    <line x1="170" y1="156" x2="170" y2="140" stroke="#2563EB" stroke-width="2.2" marker-end="url(#arrowBlue)"/>
+                    <text x="102" y="84" text-anchor="end" fill="#E11D48" font-size="8.5" font-weight="700">Плечи</text>
+                    <text x="102" y="94" text-anchor="end" fill="#E11D48" font-size="8.5" font-weight="700">вниз</text>
                     <!-- Подпись -->
                     <rect x="44" y="166" width="252" height="17" rx="8.5" fill="#FFFFFF" fill-opacity="0.9"/>
-                    <text x="170" y="178" text-anchor="middle" fill="#475569" font-size="10" font-weight="600">Округляй поясницу • Опускай плавно без провиса</text>
+                    <text x="170" y="178" text-anchor="middle" fill="#475569" font-size="10" font-weight="600">Руки идеально прямые • Здоровье плеч и осанка</text>
                 </svg>`
             },
             {
                 id: 13,
-                block: 'core',
-                blockLabel: 'Блок 5 • Пресс и хват',
-                title: '13. Скручивания лёжа с резинкой',
-                muscles: 'Верхние и средние «кубики» прямой мышцы живота',
-                phases: {
-                    1: { sets: 3, text: '3 × 15–18', delta: null },
-                    2: { sets: 3, text: '3 × 20', delta: '+3 повт.' },
-                    3: { sets: 4, text: '4 × 18–20 (пауза 1.5с + выдох)', delta: '+1 подход • пауза' }
-                },
-                restProfile: {
-                    betweenSets: [50, 65, 75],
-                    afterExercise: { seconds: 0, reason: 'Пресс → Хват: руки свежие, сразу бери эспандер!' }
-                },
-                steps: [
-                    'Закрепи резинку снизу (за ножку дивана/шкафа), ляг головой к опоре, согни ноги в коленях и удерживай резинку у висков.',
-                    'Плотно прижми поясницу к коврику (зазора под спиной быть не должно).',
-                    'На резком полном выдохе «тсс» оторви только лопатки от пола, скручивая рёбра к тазу. Пауза 1 сек наверху, медленно опустись.'
-                ],
-                cue: 'Не садись полностью корпусом и не тяни резинку руками — поднимаются только лопатки.',
-                svg: `
-                <svg viewBox="0 0 340 190" class="w-full h-auto block" fill="none">
-                    <rect width="340" height="190" rx="16" fill="url(#bgStudio)"/>
-                    <!-- Коврик -->
-                    <rect x="44" y="146" width="256" height="7" rx="3.5" fill="#CBD5E1"/>
-                    <!-- Нижняя опора за головой -->
-                    <rect x="26" y="110" width="16" height="42" rx="4" fill="url(#barMetal)"/>
-                    <!-- Натянутая резинка к вискам -->
-                    <line x1="42" y1="130" x2="112" y2="94" stroke="url(#bandBlue)" stroke-width="3.8" stroke-linecap="round"/>
-                    <!-- Тело: поясница прижата, лопатки скручены дугой -->
-                    <path d="M108 106 Q142 142 188 141" stroke="url(#bodyDark)" stroke-width="12.5" stroke-linecap="round"/>
-                    <!-- Подсветка верхних и средних кубиков -->
-                    <g filter="url(#glowMuscle)">
-                        <ellipse cx="148" cy="128" rx="16" ry="6" transform="rotate(14 148 128)" fill="url(#muscleHot)"/>
-                    </g>
-                    <!-- Согнутые ноги -->
-                    <path d="M188 141 L224 94 L258 141" stroke="url(#bodyDark)" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round"/>
-                    <line x1="258" y1="141" x2="274" y2="141" stroke="url(#bodyDark)" stroke-width="6" stroke-linecap="round"/>
-                    <!-- Голова и рука, фиксирующая резинку у виска -->
-                    <circle cx="96" cy="94" r="10.5" fill="url(#bodyDark)"/>
-                    <path d="M120 116 L112 94" stroke="#334155" stroke-width="6.5" stroke-linecap="round"/>
-                    <!-- Зеленая метка прижатой поясницы -->
-                    <circle cx="168" cy="144" r="4.5" fill="#10B981"/>
-                    <text x="168" y="160" text-anchor="middle" fill="#059669" font-size="8.5" font-weight="700">Поясница прижата</text>
-                    <!-- Дуга скручивания лопаток -->
-                    <path d="M84 126 Q80 102 94 78" stroke="#2563EB" stroke-width="2.2" fill="none" marker-end="url(#arrowBlue)"/>
-                    <!-- Подпись -->
-                    <rect x="44" y="168" width="252" height="16" rx="8" fill="#FFFFFF" fill-opacity="0.9"/>
-                    <text x="170" y="179" text-anchor="middle" fill="#475569" font-size="10" font-weight="600">Отрыв только лопаток • Резкий выдох «тсс» наверху</text>
-                </svg>`
-            },
-            {
-                id: 14,
-                block: 'core',
-                blockLabel: 'Блок 5 • Пресс и хват',
-                title: '14. Круглый нейлоновый эспандер (35 / 40 кг)',
+                block: 'arms',
+                blockLabel: 'Хват • Финиш',
+                title: '13. Круглый нейлоновый эспандер (35 / 40 кг)',
                 muscles: 'Сгибатели пальцев, кисть, мышцы предплечий',
                 phases: {
                     1: { sets: 4, text: '3×8–10 (40 кг) + 1×20 (35 кг)', delta: null },
@@ -1181,7 +1101,7 @@
         // =========================================================================
         let setsState = {};
         try {
-            const savedSets = localStorage.getItem('workoutPhase1SmartSets');
+            const savedSets = localStorage.getItem('workoutPhase1SmartSetsV2');
             if (savedSets) setsState = JSON.parse(savedSets);
             const savedWeek = localStorage.getItem('workoutPhase1SmartWeek');
             if (savedWeek) currentWeekPhase = Number(savedWeek) || 1;
@@ -1191,7 +1111,7 @@
 
         function saveState() {
             try {
-                localStorage.setItem('workoutPhase1SmartSets', JSON.stringify(setsState));
+                localStorage.setItem('workoutPhase1SmartSetsV2', JSON.stringify(setsState));
                 localStorage.setItem('workoutPhase1SmartWeek', String(currentWeekPhase));
             } catch (e) {}
         }
