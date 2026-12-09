@@ -286,7 +286,119 @@
         // БАЗА УПРАЖНЕНИЙ
         // =========================================================================
         const exercisesData = [
-// ... existing code ... -->
+            {
+                id: 0,
+                block: 'warmup',
+                blockLabel: 'Подготовка • 5–6 мин',
+                title: '0. Суставная разминка и разогрев',
+                muscles: 'Плечевые суставы, локти, кисти, таз, колени, грудной отдел',
+                phases: {
+                    1: { sets: 1, text: '5–6 мин', delta: null },
+                    2: { sets: 1, text: '5–6 мин', delta: null },
+                    3: { sets: 1, text: '6–7 мин', delta: '+1 мин разогрев' }
+                },
+                restProfile: {
+                    betweenSets: [0],
+                    afterExercise: { seconds: 0, reason: 'Разминка завершена — переходи к отжиманиям' }
+                },
+                steps: [
+                    'Плавные вращения шеей, плечами (по 15 раз вперёд и назад), локтями и кистями — по 30 сек на каждую зону.',
+                    'Круговые движения тазом, наклоны корпуса, разминка коленей и голеностопа + 15 лёгких полуприседаний.',
+                    '10 разминочных отжиманий от опоры или с колен + 15–20 сек спокойного виса на турнике для подготовки суставов.'
+                ],
+                cue: 'Разминайся до лёгкого тепла в мышцах без утомления — это защищает плечи, кисти и колени на основной части.',
+                svg: `
+                <svg viewBox="0 0 340 190" class="w-full h-auto block" fill="none">
+                    <rect width="340" height="190" rx="16" fill="url(#bgStudio)"/>
+                    <ellipse cx="170" cy="156" rx="52" ry="6" fill="url(#floorShadow)"/>
+                    <line x1="48" y1="156" x2="292" y2="156" stroke="#CBD5E1" stroke-width="1.5"/>
+                    <!-- Вращательные дуги для плеч -->
+                    <circle cx="136" cy="58" r="18" stroke="#2563EB" stroke-width="2" stroke-dasharray="5 4" opacity="0.75"/>
+                    <circle cx="204" cy="58" r="18" stroke="#2563EB" stroke-width="2" stroke-dasharray="5 4" opacity="0.75"/>
+                    <path d="M124 44 Q136 36 148 44" stroke="#2563EB" stroke-width="2" fill="none" marker-end="url(#arrowBlue)"/>
+                    <path d="M216 44 Q204 36 192 44" stroke="#2563EB" stroke-width="2" fill="none" marker-end="url(#arrowBlue)"/>
+                    <!-- Голова и корпус -->
+                    <circle cx="170" cy="34" r="11.5" fill="url(#bodyDark)"/>
+                    <path d="M148 52 C148 48 192 48 192 52 L185 104 L155 104 Z" fill="url(#bodyDark)"/>
+                    <!-- Руки в стороны -->
+                    <path d="M148 56 L108 58 L84 58" stroke="url(#bodyDark)" stroke-width="8" stroke-linecap="round"/>
+                    <path d="M192 56 L232 58 L256 58" stroke="url(#bodyDark)" stroke-width="8" stroke-linecap="round"/>
+                    <!-- Ноги -->
+                    <path d="M161 104 L154 154 M179 104 L186 154" stroke="url(#bodyDark)" stroke-width="8.5" stroke-linecap="round"/>
+                    <!-- Подсветка разогреваемых суставов -->
+                    <g filter="url(#glowMuscle)">
+                        <circle cx="146" cy="56" r="6" fill="url(#muscleWarm)"/>
+                        <circle cx="194" cy="56" r="6" fill="url(#muscleWarm)"/>
+                        <circle cx="88" cy="58" r="5" fill="url(#muscleHot)"/>
+                        <circle cx="252" cy="58" r="5" fill="url(#muscleHot)"/>
+                        <circle cx="157" cy="128" r="5.5" fill="url(#muscleWarm)"/>
+                        <circle cx="183" cy="128" r="5.5" fill="url(#muscleWarm)"/>
+                    </g>
+                    <!-- Подпись -->
+                    <rect x="44" y="166" width="252" height="17" rx="8.5" fill="#FFFFFF" fill-opacity="0.9"/>
+                    <text x="170" y="178" text-anchor="middle" fill="#475569" font-size="10" font-weight="600">Плечи • Локти • Кисти • Таз • Колени • 5–6 минут</text>
+                </svg>`
+            },
+            {
+                id: 1,
+                block: 'push',
+                blockLabel: 'Грудь • База',
+                title: '1. Отжимания от пола (классика)',
+                muscles: 'Большие грудные, передние дельты, трицепсы, мышцы кора',
+                phases: {
+                    1: { sets: 4, text: '4 × 15', delta: null },
+                    2: { sets: 4, text: '4 × 18', delta: '+3 повт.' },
+                    3: { sets: 5, text: '5 × 18–20 (негатив 2.5с)', delta: '+1 подход • темп' }
+                },
+                restProfile: {
+                    betweenSets: [75, 90, 105, 120],
+                    afterExercise: { seconds: 0, reason: 'Смена группы: переходи к подтягиваниям' }
+                },
+                steps: [
+                    'Поставь ладони чуть шире плеч на уровне груди, пальцы слегка разведены наружу. Вытяни тело в ровную линию, напряги пресс и ягодицы.',
+                    'Плавно опускайся вниз (2 сек) почти до касания грудью пола, отводя локти под углом ~45° к корпусу.',
+                    'На выдохе мощно выжми корпус вверх до полного выпрямления рук, не прогибая поясницу.'
+                ],
+                cue: 'Локти уходят назад под углом 45° (не в стороны буквой Т), корпус жёсткий как планка.',
+                svg: `
+                <svg viewBox="0 0 340 190" class="w-full h-auto block" fill="none">
+                    <rect width="340" height="190" rx="16" fill="url(#bgStudio)"/>
+                    <ellipse cx="166" cy="150" rx="106" ry="6" fill="url(#floorShadow)"/>
+                    <line x1="28" y1="150" x2="312" y2="150" stroke="#CBD5E1" stroke-width="1.5"/>
+                    <!-- Призрак верхней фазы -->
+                    <g opacity="0.22">
+                        <path d="M74 146 L218 76" stroke="#475569" stroke-width="10" stroke-linecap="round"/>
+                        <path d="M214 82 L214 148" stroke="#475569" stroke-width="8" stroke-linecap="round"/>
+                    </g>
+                    <!-- Прямая линия корпуса (планка) -->
+                    <line x1="68" y1="138" x2="236" y2="92" stroke="#10B981" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.8"/>
+                    <!-- Дальняя рука -->
+                    <path d="M210 106 L194 128 L208 148" stroke="url(#bodyBack)" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <!-- Корпус и ноги в нижней точке -->
+                    <path d="M72 146 L146 126 L218 106" stroke="url(#bodyDark)" stroke-width="12.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <line x1="72" y1="146" x2="64" y2="148" stroke="url(#bodyDark)" stroke-width="6.5" stroke-linecap="round"/>
+                    <!-- Голова -->
+                    <circle cx="242" cy="99" r="11" fill="url(#bodyDark)"/>
+                    <!-- Ближняя рабочая рука -->
+                    <path d="M214 108 L188 122 L212 148" stroke="url(#bodyDark)" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <line x1="212" y1="148" x2="226" y2="148" stroke="url(#bodyDark)" stroke-width="5.5" stroke-linecap="round"/>
+                    <!-- Подсветка грудных, трицепсов и кора -->
+                    <g filter="url(#glowMuscle)">
+                        <ellipse cx="204" cy="112" rx="14" ry="6" transform="rotate(-15 204 112)" fill="url(#muscleHot)"/>
+                        <ellipse cx="198" cy="117" rx="9" ry="4" transform="rotate(-28 198 117)" fill="url(#muscleWarm)"/>
+                        <ellipse cx="164" cy="123" rx="14" ry="4.5" transform="rotate(-15 164 123)" fill="url(#muscleWarm)"/>
+                    </g>
+                    <!-- Вектор жима вверх -->
+                    <line x1="268" y1="130" x2="268" y2="86" stroke="#2563EB" stroke-width="2.2" marker-start="url(#arrowBlue)" marker-end="url(#arrowBlue)"/>
+                    <!-- Врезка про угол локтей -->
+                    <rect x="40" y="24" width="112" height="44" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+                    <text x="96" y="40" text-anchor="middle" fill="#0F172A" font-size="9.5" font-weight="700">Локти под 45°</text>
+                    <text x="96" y="55" text-anchor="middle" fill="#059669" font-size="8.5" font-weight="600">Корпус — прямая линия</text>
+                    <!-- Подпись -->
+                    <rect x="44" y="166" width="252" height="17" rx="8.5" fill="#FFFFFF" fill-opacity="0.9"/>
+                    <text x="170" y="178" text-anchor="middle" fill="#475569" font-size="10" font-weight="600">Грудь почти до пола • Пресс и ягодицы в тонусе</text>
+                </svg>`
+            },
             {
                 id: 2,
                 block: 'pull',
@@ -597,10 +709,6 @@
                     betweenSets: [50, 65, 75],
                     afterExercise: { seconds: 0, reason: 'Смена группы: переходи к прессу' }
                 },
-                restProfile: {
-                    betweenSets: [50, 65, 75],
-                    afterExercise: { seconds: 0, reason: 'Плечи → Пресс: хват отдохнул 2 упр., переходи на турник!' }
-                },
                 steps: [
                     'Встань одной или двумя ногами на центр резинки (если резинка тугая для двух рук — делай по одной руке, наступив противоположной ногой).',
                     'Чуть согни локти (~15°) и выведи руки слегка вперёд на 15–20° (плоскость лопатки), плечи опущены вниз от ушей.',
@@ -824,10 +932,6 @@
                 restProfile: {
                     betweenSets: [45, 60, 75],
                     afterExercise: { seconds: 60, reason: 'Пауза 60с для восстановления хвата перед висом' }
-                },
-                restProfile: {
-                    betweenSets: [45, 60, 75],
-                    afterExercise: { seconds: 60, reason: 'Предплечья → Шраги в висе: 60с чтобы хват отошёл от пампа' }
                 },
                 steps: [
                     'Сядь на край дивана или стула, наступи на один конец резинки стопой, а второй возьми ладонью вверх. Положи предплечье плотно на бедро так, чтобы кисть свободно свисала за коленом.',
